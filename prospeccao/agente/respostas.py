@@ -2,7 +2,7 @@
 import json
 import re
 
-from . import aviso, claude, config, emailer, estado, idiomas
+from . import aviso, claude, config, emailer, estado, idiomas, paises
 from .segmentos import idioma_do_contato
 
 _E = config.EMPRESA
@@ -59,6 +59,7 @@ def executar() -> None:
         print("Nenhum e-mail novo.")
         return
     pendentes = []
+    reunioes = []          # avisos de reunião marcada: "Empresa: quando"
     mudou = False
     for m in entrada:
         texto_baixo = (m["assunto"] + " " + m["texto"]).lower()
@@ -77,13 +78,16 @@ def executar() -> None:
                 c = por_email.get(end.lower())
                 if c:
                     c["status"] = "reuniao"
+                    c["reuniao"] = {"quando": m["assunto"][:160], "detalhe": " ".join(m["texto"].split())[:500], "registrado": estado.iso()}
                     c.setdefault("respostas", []).append({"data": estado.iso(), "classe": "reuniao",
-                                                          "resumo": "Reunião marcada pela agenda"})
-                    estado.evento(crm, "reuniao", c.get("segmento", ""))
+                                                          "resumo": "Reunião marcada: " + m["assunto"][:140]})
+                    estado.evento(crm, "reuniao", c.get("segmento", ""), m["assunto"][:120])
+                    reunioes.append(f"{c.get('empresa') or end} ({end}), {paises.nome(paises.codigo_do_contato(c))}: {m['assunto'][:160]}")
                     mudou = True
                     break
             else:
                 estado.evento(crm, "reuniao", "", "reserva de contato fora da base")
+                reunioes.append(f"(contato fora da base): {m['assunto'][:160]}")
                 mudou = True
             continue
         # 3) Resposta de um contato da base
@@ -136,6 +140,10 @@ def executar() -> None:
             mudou = True
         crm["custos"].append({"data": estado.iso(), "servico": "Claude (respostas)", "usd": round(0.003 * len(pendentes), 3)})
     if mudou:
+        if reunioes:
+            aviso.enviar(f"Reunião marcada: {len(reunioes)} nova(s)",
+                         "Reuniões marcadas pela agenda (dia e hora na linha de cada uma; o link do Google Meet está no convite do Google Agenda):\n\n- "
+                         + "\n- ".join(reunioes) + "\n\nConfira também o Google Agenda da conta do agente.")
         if quentes:
             aviso.enviar(f"{len(quentes)} empresa(s) respondeu(ram) com interesse",
                          "Respostas com interesse na prospecção por e-mail:\n\n- " + "\n- ".join(quentes)

@@ -5,6 +5,9 @@ Foi testado só em **modo simulado** (importação, prévia, envio, respostas e 
 
 # Painel de controle, fila por pares e material oficial (última versão)
 
+- **Reuniões:** quando o Google Agenda (ou Cal.com) confirma uma reserva, o agente guarda o dia e a hora, mostra no painel (tabela de interessados) e manda um e-mail de aviso com a data. O link do Meet fica no convite do Google Agenda.
+- **Painel:** novo cartão "Reuniões e e-mail" (salva o link da agenda e configura o Gmail com um clique) e "Checklist de configuração".
+
 - **Painel de controle** (aba "Controle" em `docs/painel/index.html`): liga/pausa os envios, define o limite diário de 20 a 30, dispara tarefas, mostra execuções e a fila de países. Precisa de um token do GitHub (instruções no próprio painel).
 - **Fila por pares:** o agente trabalha com 2 países por vez, coleta 50 distribuidoras e importadores por país e só abre o par seguinte quando todos os contatos do par atual já foram contatados. Comando `python -m agente fila`.
 - **Ritmo:** 20 e-mails por dia na 1ª semana, 25 na 2ª e 30 a partir da 3ª (variáveis `LIMITE_MIN` e `LIMITE_DIA`).

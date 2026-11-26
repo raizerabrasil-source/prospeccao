@@ -93,7 +93,7 @@ WHATSAPP = EMPRESA.get("whatsapp_legivel", "")
 LINK_WHATSAPP = "https://wa.me/" + "".join(ch for ch in str(EMPRESA.get("whatsapp_numero", "")) if ch.isdigit())
 RODAPE_EMPRESA = (os.getenv("RODAPE_EMPRESA") or EMPRESA.get("rodape", ""))
 PALAVRAS_RESERVA = [p.strip().lower() for p in os.getenv(
-    "PALAVRAS_RESERVA", "nova reserva,novo evento,new booking,new event,agendamento confirmado,reserva confirmada,booked").split(",")]
+    "PALAVRAS_RESERVA", "nova reserva,novo evento,new booking,new event,agendamento confirmado,reserva confirmada,booked,compromisso reservado,compromisso agendado,appointment booked,appointment confirmed,new appointment").split(",")]
 ARTES_DIR = RAIZ / "artes"
 
 # Dados (branch "dados", pasta prospeccao/)

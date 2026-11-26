@@ -148,6 +148,21 @@ input[type=range]{width:100%;accent-color:var(--cell)}
     </div>
     <div class="ctl">
       <div class="cartao">
+        <h2>Reuniões e e-mail</h2>
+        <p class="dica">O agente oferece este link ao cliente interessado. Crie uma página de agendamento no Google Agenda (com Google Meet) ou no Cal.com e cole o endereço aqui.</p>
+        <label for="cAgenda">Link da agenda de reuniões</label>
+        <input id="cAgenda" type="text" placeholder="https://calendar.app.google/..." autocomplete="off">
+        <div class="botoes"><button class="btn" id="bAgenda" type="button" disabled>Salvar link</button>
+          <button class="btn sec" id="bGmail" type="button" disabled>Configurar para Gmail</button></div>
+        <p class="dica" style="margin-top:10px">“Configurar para Gmail” define smtp.gmail.com e imap.gmail.com. A senha de app do Gmail vai no segredo <b>SMTP_SENHA</b> do GitHub.</p>
+      </div>
+      <div class="cartao">
+        <h2>Checklist de configuração</h2>
+        <div id="cCheck"><div class="vazio">Conecte-se para ver.</div></div>
+      </div>
+    </div>
+    <div class="ctl">
+      <div class="cartao">
         <h2>Fila de países (dois por vez)</h2>
         <p class="dica" id="cFilaDica"></p>
         <div id="cFila"></div>
@@ -581,10 +596,10 @@ input[type=range]{width:100%;accent-color:var(--cell)}
     }).then(function(buf){
       var l = JSON.parse(new TextDecoder().decode(buf));
       err.textContent = l.length + " empresa(s).";
-      $("pInteressados").innerHTML = l.length ? '<table><thead><tr><th>Empresa</th><th>Segmento</th><th>Status</th><th>Contato</th><th>O que disseram</th></tr></thead><tbody>' + l.map(function(c){
+      $("pInteressados").innerHTML = l.length ? '<table><thead><tr><th>Empresa</th><th>País</th><th>Status</th><th>Contato</th><th>O que disseram</th></tr></thead><tbody>' + l.map(function(c){
         var u = c.ultima_resposta || {};
-        return '<tr><td>' + esc(c.empresa) + (c.bairro ? '<br><small style="color:var(--muted)">' + esc(c.bairro) + '</small>' : '') + '</td><td>' + esc(SEGN[c.segmento] || c.segmento || "") + '</td><td><span class="tag">' + esc(c.status === "reuniao" ? "Reunião marcada" : (CLS[u.classe] || c.status)) +
-          '</span></td><td><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' + (c.telefone ? '<br>' + esc(c.telefone) : '') + '</td><td>' + esc(u.resumo || "") + '</td></tr>';
+        return '<tr><td>' + esc(c.empresa) + (c.bairro ? '<br><small style="color:var(--muted)">' + esc(c.bairro) + '</small>' : '') + '</td><td>' + esc(c.pais ? PAIS(c.pais) : "Brasil") + '<br><small style="color:var(--muted)">' + esc(SEGN[c.segmento] || c.segmento || "") + '</small></td><td><span class="tag">' + esc(c.status === "reuniao" ? "Reunião marcada" : (CLS[u.classe] || c.status)) +
+          '</span>' + (c.reuniao ? '<br><b>' + esc(c.reuniao.quando) + '</b>' : "") + '</td><td><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' + (c.telefone ? '<br>' + esc(c.telefone) : '') + '</td><td>' + esc(u.resumo || "") + '</td></tr>';
       }).join("") + '</tbody></table>' : "";
     }).catch(function(e){ err.className = e.message === "vazio" ? "erro ok" : "erro"; err.textContent = e.message === "vazio" ? "Ainda não há interessados." : (e.name === "OperationError" ? "Senha incorreta." : "Não consegui carregar os dados. Tente de novo."); });
   });
@@ -610,7 +625,7 @@ input[type=range]{width:100%;accent-color:var(--cell)}
   function disparar(arquivo, entradas){
     return gh("GET", "").then(function(r){ return gh("POST", "/actions/workflows/" + arquivo + "/dispatches", {ref:r.default_branch, inputs:entradas || {}}); });
   }
-  var BOTOES = ["bLigar","bPausar","bLimite","aEnviar","aEnviarSim","aRespostas","aColeta","aVerificar"];
+  var BOTOES = ["bAgenda","bGmail","bLigar","bPausar","bLimite","aEnviar","aEnviarSim","aRespostas","aColeta","aVerificar"];
   function liberar(sim){ BOTOES.forEach(function(b){ $(b).disabled = !sim; }); }
 
   function cRender(r){
@@ -645,11 +660,28 @@ input[type=range]{width:100%;accent-color:var(--cell)}
   function cAtualizar(){
     if (!GH.token || !GH.repo) { liberar(false); return; }
     Promise.all([lerVar("PROSPECCAO_ATIVA"), lerVar("PROSPECCAO_COLETA")]).then(function(v){
-      liberar(true); cEstado(v[0], v[1]); msg("cConMsg", "Conectado a " + GH.repo + ".", "ok"); cExec();
+      liberar(true); cEstado(v[0], v[1]); msg("cConMsg", "Conectado a " + GH.repo + ".", "ok"); cExec(); cCarregarVars();
     }).catch(function(e){
       liberar(false);
       msg("cConMsg", e.status === 401 ? "Token inválido ou expirado." : (e.status === 403 || e.status === 404 ? "Sem permissão: confira o repositório e as permissões do token (Actions e Variables: leitura e escrita)." : "Não consegui conectar: " + e.message), "erro");
     });
+  }
+
+  function cChecklist(v){
+    var itens = [
+      ["Envios ligados (PROSPECCAO_ATIVA)", v.PROSPECCAO_ATIVA === "sim", "Clique em Ligar envios quando tudo estiver pronto."],
+      ["Coleta diária ligada (PROSPECCAO_COLETA)", v.PROSPECCAO_COLETA === "sim", "Ligar envios também liga a coleta."],
+      ["Servidor de e-mail (SMTP_HOST e IMAP_HOST)", !!v.SMTP_HOST && !!v.IMAP_HOST, "Use o botão Configurar para Gmail."],
+      ["Link da agenda de reuniões (LINK_AGENDA)", !!v.LINK_AGENDA, "Cole o link ao lado e salve."],
+      ["Limite diário (LIMITE_DIA)", !!v.LIMITE_DIA, "Salve o limite (20 a 30). Sem isso vale 30."]
+    ];
+    var h = itens.map(function(i){ return '<div class="exec"><span>' + (i[1] ? "✅" : "⬜") + '</span><span>' + esc(i[0]) + (i[1] ? "" : '<br><small style="color:var(--muted)">' + esc(i[2]) + '</small>') + '</span><span></span></div>'; }).join("");
+    h += '<p class="dica" style="margin-top:10px">Os segredos (ANTHROPIC_API_KEY, SMTP_SENHA, PAINEL_SENHA, GOOGLE_MAPS_KEY) ficam em Settings → Secrets do GitHub e o painel não consegue ver se existem. Use o botão Verificar configuração para conferir.</p>';
+    $("cCheck").innerHTML = h;
+  }
+  function cCarregarVars(){
+    var nomes = ["PROSPECCAO_ATIVA","PROSPECCAO_COLETA","SMTP_HOST","IMAP_HOST","LINK_AGENDA","LIMITE_DIA"];
+    return Promise.all(nomes.map(lerVar)).then(function(r){ var v = {}; nomes.forEach(function(n, i){ v[n] = r[i]; }); cChecklist(v); if (v.LINK_AGENDA && !$("cAgenda").value) $("cAgenda").value = v.LINK_AGENDA; });
   }
   function cAcao(botao, texto, fn){
     $(botao).addEventListener("click", function(){
@@ -659,6 +691,12 @@ input[type=range]{width:100%;accent-color:var(--cell)}
   }
   cAcao("bLigar", "Envios ligados. O agente envia de hora em hora, no horário comercial de cada país.", function(){ return gravarVar("PROSPECCAO_ATIVA", "sim").then(function(){ return gravarVar("PROSPECCAO_COLETA", "sim"); }).then(function(){ cEstado("sim", "sim"); }); });
   cAcao("bPausar", "Envios pausados. Nada será enviado até você ligar de novo.", function(){ return gravarVar("PROSPECCAO_ATIVA", "nao").then(function(){ cEstado("nao", null); cAtualizar(); }); });
+  cAcao("bAgenda", "Link da agenda salvo. As próximas respostas do agente já oferecem esse link.", function(){
+    var u = $("cAgenda").value.trim();
+    if (!/^https:\/\/[^\s]+$/.test(u)) return Promise.reject(new Error("Cole um endereço que comece com https://"));
+    return gravarVar("LINK_AGENDA", u).then(cCarregarVars);
+  });
+  cAcao("bGmail", "Gmail configurado (smtp.gmail.com e imap.gmail.com).", function(){ return gravarVar("SMTP_HOST", "smtp.gmail.com").then(function(){ return gravarVar("IMAP_HOST", "imap.gmail.com"); }).then(cCarregarVars); });
   cAcao("bLimite", "Limite salvo.", function(){ var v = Math.max(20, Math.min(30, +$("rLimite").value || 30)); return gravarVar("LIMITE_DIA", v); });
   cAcao("aEnviarSim", "Simulação de envio disparada. Veja o resultado em “Últimas execuções”.", function(){ return disparar("prospeccao-envio.yml", {simular:"true", previa:"false"}); });
   cAcao("aRespostas", "Leitura de respostas disparada.", function(){ return disparar("prospeccao-respostas.yml", {simular:"false"}); });

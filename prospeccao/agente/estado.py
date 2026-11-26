@@ -120,7 +120,7 @@ def _interessados(crm: dict) -> list:
     for c in crm["contatos"].values():
         if c["status"] in ("interessado", "reuniao") or any(r.get("classe") == "pergunta" for r in c.get("respostas", [])):
             saida.append({k: c.get(k) for k in ("empresa", "email", "telefone", "segmento", "status", "site", "bairro", "pais", "idioma")}
-                         | {"ultima_resposta": (c.get("respostas") or [{}])[-1]})
+                         | {"ultima_resposta": (c.get("respostas") or [{}])[-1], "reuniao": c.get("reuniao")})
     return saida
 
 
