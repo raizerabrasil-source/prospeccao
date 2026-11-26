@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+instagram/dados/
+instagram/dados-local/
+prospeccao/dados/
+prospeccao/dados-local/

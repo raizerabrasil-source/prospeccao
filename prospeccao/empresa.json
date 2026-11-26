@@ -1,0 +1,387 @@
+{
+  "_LEIA_PRIMEIRO": "Dados da Raizera a partir do cartão CNPJ e da apresentação oficial (PRESENTATION GLOBAL). Revise os textos. O agente lê este arquivo a cada execução e não envia nada enquanto houver [colchetes].",
+  "nome": "Raizera Agroflorestal",
+  "segmento": {
+    "pt": "exportação de café, amêndoas de cacau, açaí em pó, castanha-do-pará e guaraná da Amazônia e de Minas Gerais",
+    "en": "Brazilian supplier of coffee, cocoa beans, açaí powder, Brazil nuts and guaraná from the Amazon and Minas Gerais"
+  },
+  "produtos": {
+    "pt": "café, amêndoas de cacau, açaí em pó, castanha-do-pará e guaraná",
+    "en": "coffee, wild Amazonian cocoa beans, açaí powder, Brazil nuts and guaraná"
+  },
+  "beneficio_central": {
+    "pt": "ter um fornecedor brasileiro direto, com qualidade constante e atendimento comercial próximo, para café, cacau, açaí, castanha-do-pará e guaraná",
+    "en": "a direct Brazilian supplier with consistent quality and close commercial support for coffee, cocoa, açaí, Brazil nuts and guaraná"
+  },
+  "o_que_pedir": {
+    "pt": "produtos de interesse, volume mensal estimado e país/porto de destino",
+    "en": "products of interest, estimated monthly volume and destination country/port"
+  },
+  "proposta": {
+    "pt": "fichas técnicas, informações sobre amostras e uma cotação personalizada",
+    "en": "our spec sheets, sample information and a tailored quotation"
+  },
+  "regra_promessa": "Nunca prometer preço, desconto, prazo de entrega, pedido mínimo, volume ou certificação por e-mail; não dizer que o produto é orgânico ou certificado; condições comerciais só com o consultor. Pode citar fatos técnicos da apresentação (origem, tipo, umidade, usos).",
+  "assuntos_proibidos": "preço final, Incoterms e frete, prazo de entrega, pedido mínimo, contrato, condições de pagamento, exclusividade",
+  "cidade": "Porto Velho",
+  "uf": "RO",
+  "municipio_receita": "0003",
+  "bairros": [
+    "Olaria"
+  ],
+  "site": "https://www.raizera.com.br",
+  "whatsapp_legivel": "+55 (22) 99273-4729",
+  "whatsapp_numero": "5522992734729",
+  "link_agenda": "",
+  "assistente_nome": "Assistente virtual",
+  "email_remetente": "raizera.sp@gmail.com",
+  "assunto_email": {
+    "pt": "Fornecimento direto do Brasil: café, cacau, açaí, castanha-do-pará e guaraná",
+    "en": "Direct supply from Brazil: coffee, cocoa, açaí, Brazil nuts and guaraná"
+  },
+  "alt_arte": {
+    "pt": "Café, cacau, açaí em pó, castanha-do-pará e guaraná da Amazônia e de Minas Gerais",
+    "en": "Coffee, cocoa, açaí powder, Brazil nuts and guaraná from the Amazon and Minas Gerais"
+  },
+  "rodape": "RAIZERA COMERCIO E INDUSTRIA DE PRODUTOS AGROFLORESTAIS LTDA · CNPJ 64.679.923/0001-02 · R José de Alencar, 3400, Sala 5, Olaria, Porto Velho/RO, CEP 76801-226, Brasil",
+  "segmentos": {
+    "distribuidores_cafe_intl": {
+      "nome": {
+        "pt": "Distribuidores de café",
+        "en": "Coffee distributors"
+      },
+      "produtos": {
+        "pt": "café",
+        "en": "coffee"
+      },
+      "buscas": [],
+      "cnae": [],
+      "angulo": {
+        "pt": "Fornecemos café brasileiro direto da origem, com apoio comercial próximo.",
+        "en": "We supply Brazilian coffee direct from origin, with close commercial support."
+      },
+      "buscas_por_idioma": {
+        "en": [
+          "coffee importer",
+          "green coffee distributor",
+          "coffee wholesaler",
+          "coffee roaster wholesale"
+        ],
+        "es": [
+          "importador de café",
+          "distribuidor de café",
+          "mayorista de café",
+          "tostador de café mayorista"
+        ],
+        "fr": [
+          "importateur de café",
+          "grossiste en café",
+          "distributeur de café",
+          "torréfacteur grossiste"
+        ],
+        "it": [
+          "importatore di caffè",
+          "distributore di caffè",
+          "grossista di caffè",
+          "torrefazione ingrosso"
+        ],
+        "nl": [
+          "koffie importeur",
+          "koffie groothandel",
+          "koffie distributeur",
+          "koffiebranderij groothandel"
+        ],
+        "de": [
+          "Kaffeeimporteur",
+          "Kaffeegroßhandel",
+          "Kaffee Großhändler",
+          "Rösterei Großhandel"
+        ],
+        "pt-PT": [
+          "importador de café",
+          "distribuidor de café",
+          "grossista de café",
+          "torrefação de café"
+        ],
+        "zh": [
+          "咖啡进口商",
+          "咖啡批发商",
+          "咖啡经销商"
+        ],
+        "ja": [
+          "コーヒー 輸入商社",
+          "コーヒー 卸売",
+          "コーヒー豆 卸"
+        ],
+        "ar": [
+          "مستورد قهوة",
+          "موزع قهوة بالجملة"
+        ],
+        "tr": [
+          "kahve ithalatçısı",
+          "kahve toptancısı"
+        ],
+        "sv": [
+          "kaffeimportör",
+          "kaffegrossist"
+        ],
+        "fi": [
+          "kahvin maahantuoja",
+          "kahvin tukku"
+        ],
+        "no": [
+          "kaffeimportør",
+          "kaffegrossist"
+        ]
+      },
+      "destaques": {
+        "pt": "café arábica especial de Minas Gerais (pontuação 80+, colhido à mão a 1.200 m) e robusta amazônico de sistemas agroflorestais, em grão verde ou torrado, com opção de marca própria",
+        "en": "specialty Arabica from Minas Gerais (80+ score, hand-picked at 1,200 m) and Amazonian Robusta from agroforestry systems, as green or roasted coffee, with private-label options"
+      }
+    },
+    "distribuidores_alimentos_intl": {
+      "nome": {
+        "pt": "Distribuidores e redes de alimentos",
+        "en": "Food distributors and retail chains"
+      },
+      "produtos": {
+        "pt": "cacau silvestre, açaí em pó, castanha-do-pará, guaraná e café",
+        "en": "wild cocoa beans, açaí powder, Brazil nuts, guaraná and coffee"
+      },
+      "buscas": [],
+      "cnae": [],
+      "angulo": {
+        "pt": "Reunimos em um só fornecedor produtos brasileiros que a sua linha de alimentos pode usar.",
+        "en": "One Brazilian supplier for several Amazonian ingredients your food range can use: cocoa, açaí powder, Brazil nuts, guaraná and coffee."
+      },
+      "buscas_por_idioma": {
+        "en": [
+          "specialty food importer",
+          "natural and organic food distributor",
+          "nuts and dried fruit wholesaler",
+          "cocoa ingredients supplier",
+          "superfood distributor"
+        ],
+        "es": [
+          "importador de alimentos naturales",
+          "distribuidor de frutos secos",
+          "distribuidor de cacao",
+          "importador de superalimentos"
+        ],
+        "fr": [
+          "importateur de produits alimentaires naturels",
+          "grossiste fruits secs",
+          "distributeur de cacao",
+          "importateur de superaliments"
+        ],
+        "it": [
+          "importatore alimenti naturali",
+          "grossista frutta secca",
+          "distributore cacao",
+          "importatore superfood"
+        ],
+        "nl": [
+          "importeur natuurvoeding",
+          "groothandel noten en gedroogd fruit",
+          "cacao leverancier",
+          "superfoods importeur"
+        ],
+        "de": [
+          "Naturkost Großhandel",
+          "Nüsse Großhandel",
+          "Kakao Importeur",
+          "Superfood Importeur"
+        ],
+        "pt-PT": [
+          "importador de alimentos naturais",
+          "grossista de frutos secos",
+          "distribuidor de cacau"
+        ],
+        "zh": [
+          "天然食品进口商",
+          "坚果批发商",
+          "可可原料供应商"
+        ],
+        "ja": [
+          "自然食品 輸入",
+          "ナッツ 卸売",
+          "カカオ 原料 輸入"
+        ],
+        "ar": [
+          "مستورد أغذية طبيعية",
+          "موزع مكسرات بالجملة"
+        ],
+        "tr": [
+          "doğal gıda ithalatçısı",
+          "kuruyemiş toptancısı"
+        ]
+      },
+      "destaques": {
+        "pt": "cacau silvestre da Amazônia seco ao sol e rastreável, castanha-do-pará de colheita na floresta, guaraná tipo 1 e açaí em pó 100% natural, sem aditivos",
+        "en": "wild Amazonian cocoa beans (sun-dried, fully traceable), forest-harvested Brazil nuts, Type 1 guaraná and 100% natural açaí powder with no additives"
+      }
+    },
+    "brasil_cafe_cacau_naturais": {
+      "nome": {
+        "pt": "Distribuidores, atacadistas e indústrias de café, cacau e produtos naturais",
+        "en": "Brazilian coffee, cocoa and natural-food distributors"
+      },
+      "produtos": {
+        "pt": "café, cacau silvestre, açaí em pó, castanha-do-pará e guaraná",
+        "en": "coffee, wild cocoa, açaí powder, Brazil nuts and guaraná"
+      },
+      "buscas": [
+        "distribuidor de café",
+        "atacadista de castanha-do-pará",
+        "distribuidor de açaí",
+        "exportadora de café",
+        "indústria de chocolate cacau"
+      ],
+      "cnae": [
+        "1081",
+        "1093",
+        "4621",
+        "4637",
+        "4639"
+      ],
+      "angulo": {
+        "pt": "Podemos ser um fornecedor direto de matéria-prima brasileira para a sua operação.",
+        "en": "We can be a direct supplier of Brazilian raw materials for your operation."
+      },
+      "destaques": {
+        "pt": "café arábica especial de Minas Gerais e robusta amazônico, cacau silvestre, castanha-do-pará, guaraná tipo 1 e açaí em pó, com origem rastreável",
+        "en": "specialty Arabica and Amazonian Robusta, wild cocoa, Brazil nuts, Type 1 guaraná and açaí powder, with traceable origin"
+      }
+    }
+  },
+  "mercados": {
+    "_LEIA": "Mercados da coleta automática pelo Google Maps (comando coletar-mundo). Só entram países com regime 'livre' (veja paises.py); Alemanha, Japão, Canadá etc. exigem consentimento e ficam de fora da coleta automática. Edite à vontade: cidades e termos de busca.",
+    "US": {
+      "cidades": [
+        "New York",
+        "Miami",
+        "Los Angeles"
+      ]
+    },
+    "GB": {
+      "cidades": [
+        "London",
+        "Bristol"
+      ]
+    },
+    "FR": {
+      "cidades": [
+        "Paris",
+        "Le Havre"
+      ]
+    },
+    "IT": {
+      "cidades": [
+        "Milan",
+        "Trieste"
+      ]
+    },
+    "NL": {
+      "cidades": [
+        "Rotterdam",
+        "Amsterdam"
+      ]
+    },
+    "BE": {
+      "cidades": [
+        "Antwerp"
+      ]
+    },
+    "SE": {
+      "cidades": [
+        "Gothenburg",
+        "Stockholm"
+      ]
+    },
+    "FI": {
+      "cidades": [
+        "Helsinki"
+      ]
+    },
+    "NO": {
+      "cidades": [
+        "Oslo"
+      ]
+    },
+    "IE": {
+      "cidades": [
+        "Dublin"
+      ]
+    },
+    "PT": {
+      "cidades": [
+        "Lisbon",
+        "Porto"
+      ]
+    },
+    "AE": {
+      "cidades": [
+        "Dubai"
+      ]
+    },
+    "SA": {
+      "cidades": [
+        "Riyadh",
+        "Jeddah"
+      ]
+    },
+    "TR": {
+      "cidades": [
+        "Istanbul"
+      ]
+    },
+    "CN": {
+      "cidades": [
+        "Shanghai",
+        "Guangzhou"
+      ]
+    },
+    "HK": {
+      "cidades": [
+        "Hong Kong"
+      ]
+    },
+    "SG": {
+      "cidades": [
+        "Singapore"
+      ]
+    },
+    "IN": {
+      "cidades": [
+        "Mumbai"
+      ]
+    },
+    "ZA": {
+      "cidades": [
+        "Cape Town"
+      ]
+    },
+    "MX": {
+      "cidades": [
+        "Mexico City"
+      ]
+    },
+    "CL": {
+      "cidades": [
+        "Santiago"
+      ]
+    },
+    "AR": {
+      "cidades": [
+        "Buenos Aires"
+      ]
+    },
+    "CO": {
+      "cidades": [
+        "Bogotá"
+      ]
+    }
+  },
+  "cnpj_abrangencia": "nacional",
+  "_PAISES": "Regras por país (opcionais): paises_bloqueados, paises_restritos, paises_liberados e idiomas_por_pais {\"BE\": \"nl\"}. Padrões e avisos jurídicos em prospeccao/agente/paises.py."
+}

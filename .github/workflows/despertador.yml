@@ -1,0 +1,33 @@
+name: Despertador (chamado pelo cron-job.org a cada 15 min)
+
+# O cron-job.org chama este workflow a cada 15 minutos (o agendamento do GitHub atrasa horas).
+# Uma vez por hora (minutos 0 a 14), em qualquer dia, ele dispara:
+#   - ler e responder e-mails (clientes respondem de qualquer fuso);
+#   - enviar e-mails: o agente decide sozinho quem está em horário comercial local, o limite do dia e o intervalo mínimo.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: despertador
+  cancel-in-progress: false
+
+jobs:
+  despertar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Disparar agentes conforme o horário
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PROSPECCAO_ATIVA: ${{ vars.PROSPECCAO_ATIVA }}
+        run: |
+          M=$(date -u +%-M)
+          echo "Agora (UTC): minuto $M"
+          if [ "$PROSPECCAO_ATIVA" = "sim" ] && [ "$M" -lt 15 ]; then
+            gh workflow run prospeccao-respostas.yml -R "$REPO" -f simular=false && echo "→ Prospecção: ler respostas"
+            gh workflow run prospeccao-envio.yml -R "$REPO" -f simular=false && echo "→ Prospecção: enviar e-mails"
+          fi
