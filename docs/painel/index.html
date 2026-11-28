@@ -113,6 +113,28 @@ input[type=range]{width:100%;accent-color:var(--cell)}
 .qr{text-align:center}
 .qr img{width:150px;height:150px;display:block;border:1px solid var(--rule);border-radius:8px;padding:6px;background:#fff;image-rendering:pixelated}
 .qr a{font-size:.85rem;font-weight:600}
+
+.alerta-reuniao{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#FFF4D6;border:2px solid var(--amber);border-radius:12px;padding:14px 18px;margin-bottom:20px}
+.alerta-reuniao.novo{animation:pisca 1.6s ease-in-out 3}
+@keyframes pisca{50%{box-shadow:0 0 0 6px rgba(233,185,47,.35)}}
+.alerta-reuniao .ic{font-size:1.6rem}
+.alerta-reuniao b{display:block;font-size:1.05rem;color:var(--night)}
+.alerta-reuniao span{font-size:.88rem;color:var(--ink2)}
+.alerta-reuniao .botoes{margin:0 0 0 auto}
+.barras-pais{display:grid;gap:12px}
+.bp{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;font-size:.88rem}
+.bp .nm{font-weight:600}
+.bp .tr{display:grid;gap:3px}
+.bp .ln{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center}
+.bp .ln i{display:block;height:11px;border-radius:0 4px 4px 0;min-width:2px}
+.bp .ln em{font-style:normal;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink2);text-align:right}
+.c1{background:#2F5D1E}.c2{background:#E9B92F}.c3{background:#D2691E}.c4{background:#A8322D}
+@media(max-width:600px){.bp{grid-template-columns:1fr}}
+.amostras-form{display:grid;grid-template-columns:1.4fr 1fr 1.2fr auto;gap:8px;align-items:end;margin-bottom:12px}
+.amostras-form input{width:100%;font:inherit;padding:8px 10px;border:1px solid #C7D0DD;border-radius:6px}
+.amostras-form label{font-size:.8rem;color:var(--ink2);display:block;margin-bottom:3px}
+@media(max-width:800px){.amostras-form{grid-template-columns:1fr}}
+.cod{font-family:ui-monospace,monospace;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -136,6 +158,7 @@ input[type=range]{width:100%;accent-color:var(--cell)}
 </header>
 
 <main class="wrap">
+  <div id="alertaReuniao"></div>
     <section id="aba-controle">
     <div id="cAviso"></div>
     <div class="ctl">
@@ -282,7 +305,22 @@ input[type=range]{width:100%;accent-color:var(--cell)}
     <div class="cartao" style="margin-bottom:20px">
       <h2>Países</h2>
       <p class="dica" id="pPaisesResumo"></p>
+      <div class="legenda"><span><i class="c1"></i>Contatados</span><span><i class="c2"></i>Responderam</span><span><i class="c3"></i>Interessados</span><span><i class="c4"></i>Reuniões</span></div>
+      <div class="barras-pais" id="pPaisesGrafico" style="margin-bottom:16px"></div>
       <div class="rolar"><table id="pPaises"></table></div>
+    </div>
+    <div class="cartao" style="margin-bottom:20px" id="cartaoAmostras">
+      <h2>Amostras enviadas</h2>
+      <p class="dica">Registre cada amostra postada e acompanhe a entrega nos Correios. <span id="amOnde"></span></p>
+      <form class="amostras-form" id="formAmostra">
+        <div><label for="amEmpresa">Empresa</label><input id="amEmpresa" required placeholder="Ex.: Nordic Coffee AB"></div>
+        <div><label for="amPais">País</label><input id="amPais" placeholder="Ex.: Suécia"></div>
+        <div><label for="amCodigo">Código de rastreio</label><input id="amCodigo" required placeholder="Ex.: AA123456789BR" style="text-transform:uppercase"></div>
+        <button class="btn" type="submit">Adicionar</button>
+      </form>
+      <div class="rolar"><table id="tabAmostras"></table></div>
+      <div class="botoes"><a class="btn sec" style="text-decoration:none" href="https://rastreamento.correios.com.br/app/index.php" target="_blank" rel="noopener">Abrir o rastreamento dos Correios</a></div>
+      <div id="amMsg" class="msg" role="status"></div>
     </div>
     <div class="grade duas">
       <div class="cartao">
@@ -644,11 +682,19 @@ input[type=range]{width:100%;accent-color:var(--cell)}
       }).join("") + '</tbody>' : '<tr><td class="vazio">A base de contatos ainda está vazia.</td></tr>';
 
     var pp = r.por_pais || {}, pcont = r.por_pais_contatados || {}, presp = r.por_pais_responderam || {};
+    var pint = r.por_pais_interessados || {}, preu = r.por_pais_reunioes || {};
+    var topo = Object.keys(pcont).sort(function(a,b){ return (pcont[b]-pcont[a]) || ((pint[b]||0)-(pint[a]||0)); }).slice(0, 10);
+    var maxC = topo.reduce(function(m,c){ return Math.max(m, pcont[c]||0); }, 1);
+    $("pPaisesGrafico").innerHTML = topo.length ? topo.map(function(c){
+      var linha = function(v, cls, nome){ return '<div class="ln" title="' + nome + ': ' + v + '"><i class="' + cls + '" style="width:' + (v ? Math.max(1, 100*v/maxC) : 0) + '%"></i><em>' + fmt.format(v) + '</em></div>'; };
+      return '<div class="bp"><div class="nm">' + esc(PAIS(c)) + '</div><div class="tr">' + linha(pcont[c]||0, "c1", "Contatados") + linha(presp[c]||0, "c2", "Responderam") + linha(pint[c]||0, "c3", "Interessados") + linha(preu[c]||0, "c4", "Reuniões") + '</div></div>';
+    }).join("") : '<div class="vazio">O gráfico aparece quando os primeiros e-mails forem enviados.</div>';
+    alertaReuniao(r);
     var cods = Object.keys(pp).sort(function(a,b){ return pp[b] - pp[a]; });
     var totP = cods.reduce(function(a,c){ return a + pp[c]; }, 0);
     $("pPaisesResumo").textContent = cods.length ? ((r.paises_ativos || cods.length) + " países ativos na base · Brasil: " + pct(pp.BR||0, totP) + " dos contatos · " + (r.iniciais_br||0) + " de " + (r.iniciais_enviados||0) + " primeiros e-mails foram para o Brasil (meta: 20%).") : "";
-    $("pPaises").innerHTML = cods.length ? '<thead><tr><th>País</th><th class="n">Na base</th><th class="n">Contatados</th><th class="n">Responderam</th></tr></thead><tbody>' +
-      cods.slice(0, 30).map(function(c){ return '<tr><td>' + esc(PAIS(c)) + '</td><td class="n num">' + fmt.format(pp[c]||0) + '</td><td class="n num">' + fmt.format(pcont[c]||0) + '</td><td class="n num">' + fmt.format(presp[c]||0) + '</td></tr>'; }).join("") +
+    $("pPaises").innerHTML = cods.length ? '<thead><tr><th>País</th><th class="n">Na base</th><th class="n">Contatados</th><th class="n">Responderam</th><th class="n">Interessados</th><th class="n">Reuniões</th></tr></thead><tbody>' +
+      cods.slice(0, 30).map(function(c){ return '<tr><td>' + esc(PAIS(c)) + '</td><td class="n num">' + fmt.format(pp[c]||0) + '</td><td class="n num">' + fmt.format(pcont[c]||0) + '</td><td class="n num">' + fmt.format(presp[c]||0) + '</td><td class="n num">' + fmt.format(pint[c]||0) + '</td><td class="n num">' + fmt.format(preu[c]||0) + '</td></tr>'; }).join("") +
       (cods.length > 30 ? '<tr><td class="vazio">… e mais ' + (cods.length - 30) + ' países</td></tr>' : '') + '</tbody>' : '<tr><td class="vazio">Ainda não há contatos por país.</td></tr>';
 
     var ev = (r.eventos||[]).slice(-15).reverse();
@@ -824,6 +870,76 @@ input[type=range]{width:100%;accent-color:var(--cell)}
   liberar(false); cAtualizar();
   $("recarregar").addEventListener("click", function(){ carregar(); pCarregar(); cAtualizar(); });
   carregar(); pCarregar();
+  /* ================= ALERTA DE REUNIÃO ================= */
+  function alertaReuniao(r){
+    var ev = (r.eventos||[]).filter(function(e){ return e.tipo === "reuniao"; });
+    var box = $("alertaReuniao"); if (!ev.length) { box.innerHTML = ""; return; }
+    var ult = ev[ev.length-1], visto = "";
+    try { visto = localStorage.getItem("raizera_reuniao_vista") || ""; } catch(e){}
+    var novas = ev.filter(function(e){ return e.data > visto; });
+    var recentes = ev.filter(function(e){ return Date.now() - new Date(e.data).getTime() < 14*864e5; });
+    if (!novas.length && !recentes.length) { box.innerHTML = ""; return; }
+    var qtd = novas.length || recentes.length;
+    box.innerHTML = '<div class="alerta-reuniao' + (novas.length ? ' novo' : '') + '"><div class="ic" aria-hidden="true">📅</div><div><b>' +
+      (novas.length ? (qtd === 1 ? "Nova reunião marcada na sua agenda!" : qtd + " novas reuniões marcadas na sua agenda!") : qtd + (qtd === 1 ? " reunião marcada" : " reuniões marcadas") + " nos últimos 14 dias") +
+      '</b><span>Última: ' + horaBR(ult.data) + (ult.segmento ? " · " + esc(SEGN[ult.segmento] || ult.segmento) : "") + (ult.detalhe ? " · " + esc(ult.detalhe) : "") +
+      '. Os detalhes (empresa, data e e-mail) estão em Prospecção → Interessados e reuniões, com a senha do painel.</span></div><div class="botoes">' +
+      '<a class="btn" style="text-decoration:none" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener">Abrir agenda</a>' +
+      (novas.length ? '<button class="btn sec" type="button" id="bVisto">Marcar como visto</button>' : '') + '</div></div>';
+    var b = $("bVisto"); if (b) b.addEventListener("click", function(){ try { localStorage.setItem("raizera_reuniao_vista", ult.data); } catch(e){} alertaReuniao(r); });
+    if (novas.length) { try { if (window.Notification && Notification.permission === "granted" && sessionStorage.getItem("raizera_notif") !== ult.data) { new Notification("Raizêra: nova reunião marcada", {body: "Abra a agenda para ver o horário."}); sessionStorage.setItem("raizera_notif", ult.data); } } catch(e){} }
+  }
+  // Atualiza sozinho a cada 5 minutos enquanto o painel estiver aberto
+  setInterval(function(){ try { pCarregar(); } catch(e){} }, 5*60*1000);
+
+  /* ================= AMOSTRAS (CORREIOS) ================= */
+  // Com o painel conectado ao GitHub, a lista fica guardada na variável AMOSTRAS do repositório (aparece em qualquer aparelho).
+  // Sem conexão, fica só neste navegador.
+  var AM = [];
+  function amLocal(){ try { return JSON.parse(localStorage.getItem("raizera_amostras") || "[]"); } catch(e){ return []; } }
+  function amSalvarLocal(){ try { localStorage.setItem("raizera_amostras", JSON.stringify(AM)); } catch(e){} }
+  function amCarregar(){
+    if (GH.token && GH.repo) {
+      gh("GET", "/actions/variables/AMOSTRAS").then(function(v){ AM = JSON.parse(v.value || "[]"); amRender(); $("amOnde").textContent = "A lista fica guardada no GitHub e aparece em qualquer aparelho conectado."; })
+        .catch(function(){ AM = amLocal(); amRender(); $("amOnde").textContent = "Ainda não há amostras no GitHub."; });
+    } else { AM = amLocal(); amRender(); $("amOnde").textContent = "Conecte o painel ao GitHub (aba Controle) para a lista aparecer em qualquer aparelho; sem isso ela fica só neste navegador."; }
+  }
+  function amSalvar(){
+    amSalvarLocal(); amRender();
+    if (!(GH.token && GH.repo)) return;
+    var valor = JSON.stringify(AM);
+    gh("PATCH", "/actions/variables/AMOSTRAS", {name:"AMOSTRAS", value:valor}).catch(function(e){
+      if (e.status === 404) return gh("POST", "/actions/variables", {name:"AMOSTRAS", value:valor});
+      throw e;
+    }).then(function(){ $("amMsg").className = "msg ok"; $("amMsg").textContent = "Salvo no GitHub."; })
+      .catch(function(e){ $("amMsg").className = "msg erro"; $("amMsg").textContent = "Salvo só neste navegador (" + e.message + ")."; });
+  }
+  function amRender(){
+    $("tabAmostras").innerHTML = AM.length ? '<thead><tr><th>Data</th><th>Empresa</th><th>País</th><th>Rastreio</th><th></th></tr></thead><tbody>' +
+      AM.map(function(a, i){ return '<tr><td>' + esc(a.data) + '</td><td>' + esc(a.empresa) + '</td><td>' + esc(a.pais || "") + '</td><td class="cod">' + esc(a.codigo) +
+        '</td><td style="white-space:nowrap"><button class="btn" type="button" data-rastrear="' + i + '">Rastrear</button> <button class="btn sec" type="button" data-apagar="' + i + '" aria-label="Remover">✕</button></td></tr>'; }).join("") + '</tbody>'
+      : '<tr><td class="vazio">Nenhuma amostra registrada ainda.</td></tr>';
+  }
+  $("formAmostra").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var cod = $("amCodigo").value.replace(/\s+/g, "").toUpperCase();
+    AM.unshift({data: new Date().toLocaleDateString("pt-BR"), empresa: $("amEmpresa").value.trim(), pais: $("amPais").value.trim(), codigo: cod});
+    $("formAmostra").reset(); amSalvar();
+  });
+  $("tabAmostras").addEventListener("click", function(ev){
+    var t = ev.target, i;
+    if ((i = t.getAttribute("data-rastrear")) !== null) {
+      var cod = AM[+i].codigo;
+      try { navigator.clipboard.writeText(cod); } catch(e){}
+      $("amMsg").className = "msg ok"; $("amMsg").textContent = "Código " + cod + " copiado. Cole no campo de busca dos Correios.";
+      window.open("https://rastreamento.correios.com.br/app/index.php", "_blank", "noopener");
+    } else if ((i = t.getAttribute("data-apagar")) !== null) {
+      AM.splice(+i, 1); amSalvar();
+    }
+  });
+  amCarregar();
+  $("bConectar").addEventListener("click", function(){ setTimeout(amCarregar, 1500); });
+
 })();
 </script>
 </body>
