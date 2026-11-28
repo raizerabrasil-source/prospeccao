@@ -130,11 +130,21 @@ input[type=range]{width:100%;accent-color:var(--cell)}
 .bp .ln em{font-style:normal;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink2);text-align:right}
 .c1{background:#2F5D1E}.c2{background:#E9B92F}.c3{background:#D2691E}.c4{background:#A8322D}
 @media(max-width:600px){.bp{grid-template-columns:1fr}}
-.amostras-form{display:grid;grid-template-columns:1.4fr 1fr 1.2fr auto;gap:8px;align-items:end;margin-bottom:12px}
+.amostras-form{display:grid;grid-template-columns:1.3fr 1fr 1.1fr 1.4fr auto;gap:8px;align-items:end;margin-bottom:12px}
 .amostras-form input{width:100%;font:inherit;padding:8px 10px;border:1px solid #C7D0DD;border-radius:6px}
 .amostras-form label{font-size:.8rem;color:var(--ink2);display:block;margin-bottom:3px}
 @media(max-width:800px){.amostras-form{grid-template-columns:1fr}}
 .cod{font-family:ui-monospace,monospace;font-size:.85rem}
+
+.docs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.doc{display:flex;flex-direction:column}
+.doc .dica{flex:1}
+.doc-ic{font-size:1.8rem;margin-bottom:6px}
+.docs-form{grid-template-columns:1fr 1.6fr 1fr 1.6fr auto}
+.docs-form select{width:100%;font:inherit;padding:8px 10px;border:1px solid #C7D0DD;border-radius:6px;background:#fff}
+@media(max-width:900px){.docs-form{grid-template-columns:1fr}}
+.venc{color:#C62828;font-weight:700}.perto{color:var(--warn);font-weight:700}
+.alerta-reuniao>div:nth-child(2){flex:1 1 420px}
 </style>
 </head>
 <body>
@@ -144,7 +154,7 @@ input[type=range]{width:100%;accent-color:var(--cell)}
       <img class="logo" src="img/logo-horizontal.png" alt="Raizêra Produtos da Floresta" alt="Raizêra Produtos da Floresta" width="48" height="68">
       <div><b id="nomeEmpresa">Painel</b><span>Painel do agente</span></div>
     </div>
-    <div class="redes"><a href="https://www.raizera.com.br" target="_blank" rel="noopener">Site</a><a href="https://www.instagram.com/raizera.amazon" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5522992734729" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="redes"><a href="https://www.raizera.com.br" target="_blank" rel="noopener">Site</a><a href="https://www.instagram.com/raizera.amazon" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5522974058944" target="_blank" rel="noopener">WhatsApp</a></div>
     <div class="atual"><span id="atualizado">Carregando…</span><br><button id="recarregar" type="button">Atualizar agora</button></div>
   </div>
   <div class="wrap">
@@ -153,6 +163,7 @@ input[type=range]{width:100%;accent-color:var(--cell)}
       <button role="tab" aria-selected="false" data-aba="instagram">Instagram</button>
       <button role="tab" aria-selected="false" data-aba="prospeccao">Prospecção</button>
       <button role="tab" aria-selected="false" data-aba="portfolio">Portfólio</button>
+      <button role="tab" aria-selected="false" data-aba="documentos">Documentos</button>
     </nav>
   </div>
 </header>
@@ -316,6 +327,7 @@ input[type=range]{width:100%;accent-color:var(--cell)}
         <div><label for="amEmpresa">Empresa</label><input id="amEmpresa" required placeholder="Ex.: Nordic Coffee AB"></div>
         <div><label for="amPais">País</label><input id="amPais" placeholder="Ex.: Suécia"></div>
         <div><label for="amCodigo">Código de rastreio</label><input id="amCodigo" required placeholder="Ex.: AA123456789BR" style="text-transform:uppercase"></div>
+        <div><label for="amDoc">Link da NF / invoice (opcional)</label><input id="amDoc" type="url" placeholder="Link do arquivo no Drive"></div>
         <button class="btn" type="submit">Adicionar</button>
       </form>
       <div class="rolar"><table id="tabAmostras"></table></div>
@@ -351,7 +363,7 @@ input[type=range]{width:100%;accent-color:var(--cell)}
         <h2>Raizêra Produtos da Floresta</h2>
         <p>Empresa brasileira formada por comunidades indígenas, coletores e extrativistas, especializada em produtos da Amazônia e do Brasil. Quarta geração de agricultores nascidos no coração da floresta, com bases no Amazonas e em Minas Gerais.</p>
         <p>Missão: sustentabilidade, comércio justo e apoio a toda a cadeia produtiva, levando produtos genuínos e de alta qualidade ao seu negócio.</p>
-        <div class="botoes"><a class="btn" style="text-decoration:none" href="https://www.raizera.com.br" target="_blank" rel="noopener">Visitar o site</a><a class="btn sec" style="text-decoration:none" href="https://wa.me/5522992734729" target="_blank" rel="noopener">WhatsApp +55 (22) 99273-4729</a></div>
+        <div class="botoes"><a class="btn" style="text-decoration:none" href="https://www.raizera.com.br" target="_blank" rel="noopener">Visitar o site</a><a class="btn ok" style="text-decoration:none" href="https://wa.me/5522974058944" target="_blank" rel="noopener">WhatsApp Business +55 (22) 97405-8944</a><a class="btn sec" style="text-decoration:none" href="https://wa.me/5522992734729" target="_blank" rel="noopener">Consultor +55 (22) 99273-4729</a></div>
       </div>
     </div>
     <h2>Portfólio de produtos <small style="font-weight:500;color:var(--muted);font-size:.8rem">(apresentação oficial PRESENTATION GLOBAL)</small></h2>
@@ -414,6 +426,62 @@ input[type=range]{width:100%;accent-color:var(--cell)}
     </div>
   </section>
 
+  <section id="aba-documentos" hidden>
+    <div class="aviso">🔒 Os arquivos ficam em pastas <b>privadas</b> no Google Drive da conta <b>raizerabrasil@gmail.com</b>. Só abre quem estiver conectado nessa conta. Este painel é público, então nada é enviado para ele: aqui ficam só os atalhos e a lista de controle.</div>
+    <h2>Pastas</h2>
+    <div class="grade docs" style="margin-bottom:20px">
+      <div class="cartao doc">
+        <div class="doc-ic" aria-hidden="true">🧾</div>
+        <h2>Notas fiscais das amostras</h2>
+        <p class="dica">NF-e de remessa de cada amostra enviada (PDF e XML).</p>
+        <a class="btn" style="text-decoration:none" href="https://drive.google.com/drive/folders/1OpruXM6-jzon9gq03RF7X0PXGgp9qJJY" target="_blank" rel="noopener">Abrir pasta e enviar arquivos</a>
+      </div>
+      <div class="cartao doc">
+        <div class="doc-ic" aria-hidden="true">📦</div>
+        <h2>Invoices e packing lists</h2>
+        <p class="dica">Commercial invoice, proforma e packing list das amostras e embarques.</p>
+        <a class="btn" style="text-decoration:none" href="https://drive.google.com/drive/folders/1y1D37C7zh9j9lB9kqMersZ7xpguNNBIZ" target="_blank" rel="noopener">Abrir pasta e enviar arquivos</a>
+      </div>
+      <div class="cartao doc">
+        <div class="doc-ic" aria-hidden="true">🏅</div>
+        <h2>Certificados</h2>
+        <p class="dica">Certificados de qualidade, origem, fitossanitários e laudos. Anote a validade abaixo para receber o aviso.</p>
+        <a class="btn" style="text-decoration:none" href="https://drive.google.com/drive/folders/19JQ4NBwbMous8gUyWk-aNHKjyKZKvjiN" target="_blank" rel="noopener">Abrir pasta e enviar arquivos</a>
+      </div>
+      <div class="cartao doc">
+        <div class="doc-ic" aria-hidden="true">📋</div>
+        <h2>Fichas técnicas</h2>
+        <p class="dica">Ficha técnica de cada produto (PT e EN) para enviar aos compradores.</p>
+        <a class="btn" style="text-decoration:none" href="https://drive.google.com/drive/folders/1KLc6EqK1_TjqWru_ftXAXRJ25O1FpolC" target="_blank" rel="noopener">Abrir pasta e enviar arquivos</a>
+      </div>
+    </div>
+    <div class="cartao" style="margin-bottom:20px">
+      <h2>Como enviar um arquivo</h2>
+      <ol style="margin-left:18px;color:var(--ink2);font-size:.9rem">
+        <li>Clique em <b>Abrir pasta e enviar arquivos</b> no tipo de documento.</li>
+        <li>Arraste o arquivo para a página do Drive (ou clique em <b>+ Novo → Upload de arquivo</b>).</li>
+        <li>Para mandar uma ficha técnica a um cliente: no Drive, clique com o botão direito no arquivo → <b>Compartilhar → Copiar link</b> e mude o acesso para "Qualquer pessoa com o link".</li>
+        <li>Se quiser, registre o documento na lista abaixo, com a validade (para certificados).</li>
+      </ol>
+      <div class="botoes"><a class="btn sec" style="text-decoration:none" href="https://drive.google.com/drive/folders/1TWsyd9EqRydumLzZUWzR_YHpTLWNjA07" target="_blank" rel="noopener">Abrir a pasta principal no Drive</a></div>
+    </div>
+    <div class="cartao">
+      <h2>Lista de documentos</h2>
+      <p class="dica" id="docOnde"></p>
+      <div id="docAlerta"></div>
+      <form class="amostras-form docs-form" id="formDoc">
+        <div><label for="docTipo">Tipo</label><select id="docTipo"><option>Certificado</option><option>Ficha técnica</option><option>Nota fiscal</option><option>Invoice</option><option>Packing list</option></select></div>
+        <div><label for="docNome">Nome do documento</label><input id="docNome" required placeholder="Ex.: Ficha técnica Café Arábica (EN)"></div>
+        <div><label for="docValidade">Validade (opcional)</label><input id="docValidade" type="date"></div>
+        <div><label for="docLink">Link do Drive</label><input id="docLink" type="url" placeholder="https://drive.google.com/..."></div>
+        <button class="btn" type="submit">Adicionar</button>
+      </form>
+      <div class="rolar"><table id="tabDocs"></table></div>
+      <div id="docMsg" class="msg" role="status"></div>
+    </div>
+  </section>
+
+
 </main>
 
 <script>
@@ -445,7 +513,7 @@ input[type=range]{width:100%;accent-color:var(--cell)}
   document.querySelectorAll("nav.abas button").forEach(function(b){
     b.addEventListener("click", function(){
       document.querySelectorAll("nav.abas button").forEach(function(x){ x.setAttribute("aria-selected", x === b); });
-      ["controle", "instagram", "prospeccao", "portfolio"].forEach(function(a){ $("aba-" + a).hidden = b.dataset.aba !== a; });
+      ["controle", "instagram", "prospeccao", "portfolio", "documentos"].forEach(function(a){ $("aba-" + a).hidden = b.dataset.aba !== a; });
     });
   });
 
@@ -915,15 +983,15 @@ input[type=range]{width:100%;accent-color:var(--cell)}
       .catch(function(e){ $("amMsg").className = "msg erro"; $("amMsg").textContent = "Salvo só neste navegador (" + e.message + ")."; });
   }
   function amRender(){
-    $("tabAmostras").innerHTML = AM.length ? '<thead><tr><th>Data</th><th>Empresa</th><th>País</th><th>Rastreio</th><th></th></tr></thead><tbody>' +
+    $("tabAmostras").innerHTML = AM.length ? '<thead><tr><th>Data</th><th>Empresa</th><th>País</th><th>Rastreio</th><th>NF / invoice</th><th></th></tr></thead><tbody>' +
       AM.map(function(a, i){ return '<tr><td>' + esc(a.data) + '</td><td>' + esc(a.empresa) + '</td><td>' + esc(a.pais || "") + '</td><td class="cod">' + esc(a.codigo) +
-        '</td><td style="white-space:nowrap"><button class="btn" type="button" data-rastrear="' + i + '">Rastrear</button> <button class="btn sec" type="button" data-apagar="' + i + '" aria-label="Remover">✕</button></td></tr>'; }).join("") + '</tbody>'
+        '</td><td>' + (a.doc ? '<a href="' + esc(a.doc) + '" target="_blank" rel="noopener">📄 Abrir</a>' : '<a href="https://drive.google.com/drive/folders/1OpruXM6-jzon9gq03RF7X0PXGgp9qJJY" target="_blank" rel="noopener" style="color:var(--muted)">Enviar ao Drive</a>') + '</td><td style="white-space:nowrap"><button class="btn" type="button" data-rastrear="' + i + '">Rastrear</button> <button class="btn sec" type="button" data-apagar="' + i + '" aria-label="Remover">✕</button></td></tr>'; }).join("") + '</tbody>'
       : '<tr><td class="vazio">Nenhuma amostra registrada ainda.</td></tr>';
   }
   $("formAmostra").addEventListener("submit", function(ev){
     ev.preventDefault();
     var cod = $("amCodigo").value.replace(/\s+/g, "").toUpperCase();
-    AM.unshift({data: new Date().toLocaleDateString("pt-BR"), empresa: $("amEmpresa").value.trim(), pais: $("amPais").value.trim(), codigo: cod});
+    AM.unshift({data: new Date().toLocaleDateString("pt-BR"), empresa: $("amEmpresa").value.trim(), pais: $("amPais").value.trim(), codigo: cod, doc: linkSeguro($("amDoc").value.trim())});
     $("formAmostra").reset(); amSalvar();
   });
   $("tabAmostras").addEventListener("click", function(ev){
@@ -939,6 +1007,48 @@ input[type=range]{width:100%;accent-color:var(--cell)}
   });
   amCarregar();
   $("bConectar").addEventListener("click", function(){ setTimeout(amCarregar, 1500); });
+
+  /* ================= DOCUMENTOS ================= */
+  function linkSeguro(u){ return /^https:\/\//i.test(u || "") ? u : ""; }
+  var DOCS = [];
+  function docLocal(){ try { return JSON.parse(localStorage.getItem("raizera_docs") || "[]"); } catch(e){ return []; } }
+  function docCarregar(){
+    if (GH.token && GH.repo) {
+      gh("GET", "/actions/variables/DOCUMENTOS").then(function(v){ DOCS = JSON.parse(v.value || "[]"); docRender(); $("docOnde").textContent = "A lista fica guardada no GitHub (não pública) e aparece em qualquer aparelho conectado."; })
+        .catch(function(){ DOCS = docLocal(); docRender(); $("docOnde").textContent = "Ainda não há documentos registrados no GitHub."; });
+    } else { DOCS = docLocal(); docRender(); $("docOnde").textContent = "Conecte o painel ao GitHub (aba Controle) para a lista aparecer em qualquer aparelho; sem isso ela fica só neste navegador."; }
+  }
+  function docSalvar(){
+    try { localStorage.setItem("raizera_docs", JSON.stringify(DOCS)); } catch(e){}
+    docRender();
+    if (!(GH.token && GH.repo)) return;
+    var valor = JSON.stringify(DOCS);
+    gh("PATCH", "/actions/variables/DOCUMENTOS", {name:"DOCUMENTOS", value:valor}).catch(function(e){
+      if (e.status === 404) return gh("POST", "/actions/variables", {name:"DOCUMENTOS", value:valor});
+      throw e;
+    }).then(function(){ $("docMsg").className = "msg ok"; $("docMsg").textContent = "Salvo no GitHub."; })
+      .catch(function(e){ $("docMsg").className = "msg erro"; $("docMsg").textContent = "Salvo só neste navegador (" + e.message + ")."; });
+  }
+  function diasAte(d){ if (!d) return null; return Math.ceil((new Date(d + "T12:00:00") - new Date()) / 864e5); }
+  function docRender(){
+    var avisos = DOCS.filter(function(d){ var n = diasAte(d.validade); return n !== null && n <= 30; });
+    $("docAlerta").innerHTML = avisos.length ? '<div class="aviso">⚠️ ' + avisos.map(function(d){ var n = diasAte(d.validade);
+      return '<b>' + esc(d.nome) + '</b> ' + (n < 0 ? 'venceu há ' + (-n) + ' dia(s)' : 'vence em ' + n + ' dia(s)'); }).join(" · ") + '</div>' : "";
+    $("tabDocs").innerHTML = DOCS.length ? '<thead><tr><th>Tipo</th><th>Documento</th><th>Validade</th><th>Registrado</th><th></th></tr></thead><tbody>' +
+      DOCS.map(function(d, i){ var n = diasAte(d.validade);
+        var val = d.validade ? '<span class="' + (n < 0 ? "venc" : n <= 30 ? "perto" : "") + '">' + new Date(d.validade + "T12:00:00").toLocaleDateString("pt-BR") + '</span>' : "—";
+        return '<tr><td><span class="tag">' + esc(d.tipo) + '</span></td><td>' + (d.link ? '<a href="' + esc(d.link) + '" target="_blank" rel="noopener">' + esc(d.nome) + '</a>' : esc(d.nome)) +
+          '</td><td>' + val + '</td><td>' + esc(d.data) + '</td><td><button class="btn sec" type="button" data-docapagar="' + i + '" aria-label="Remover">✕</button></td></tr>'; }).join("") + '</tbody>'
+      : '<tr><td class="vazio">Nenhum documento registrado ainda.</td></tr>';
+  }
+  $("formDoc").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    DOCS.unshift({tipo: $("docTipo").value, nome: $("docNome").value.trim(), validade: $("docValidade").value, link: linkSeguro($("docLink").value.trim()), data: new Date().toLocaleDateString("pt-BR")});
+    $("formDoc").reset(); docSalvar();
+  });
+  $("tabDocs").addEventListener("click", function(ev){ var i = ev.target.getAttribute("data-docapagar"); if (i !== null) { DOCS.splice(+i, 1); docSalvar(); } });
+  docCarregar();
+  $("bConectar").addEventListener("click", function(){ setTimeout(docCarregar, 1500); });
 
 })();
 </script>
