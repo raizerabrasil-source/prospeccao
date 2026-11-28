@@ -1,0 +1,86 @@
+{
+ "atualizado_em": "2026-11-28T01:07:06+00:00",
+ "consultas": [
+  {
+   "data": "2026-11-28T01:07:06+00:00",
+   "pedido": {
+    "origem": "Porto Velho, RO, Brasil (CEP 76801-226)",
+    "destino": "Rotterdam, Holanda",
+    "modais": [
+     "rodoviario",
+     "maritimo",
+     "fluvial",
+     "aereo"
+    ],
+    "peso_kg": 19200.0,
+    "volume_m3": null,
+    "carga": "cafe verde, 320 sacas de 60 kg, conteiner 20 pes",
+    "incoterm": "FOB"
+   },
+   "itens": [
+    {
+     "modal": "rodoviario",
+     "empresa": "Piso mínimo ANTT (referência regulatória, não é cotação de transportadora)",
+     "rota": "Porto Velho (RO) → Porto de Santos (SP), carreta com contêiner 20 pés, carga lotação",
+     "preco_min": 21247.92,
+     "preco_max": 23392.06,
+     "moeda": "BRL",
+     "unidade": "por viagem (1 contêiner 20 pés, 19,2 t, só ida, ~3.015 km)",
+     "prazo": "~42 h de condução (estimativa para carro); confirmar o prazo real da carreta com a transportadora",
+     "tipo": "referencia",
+     "fonte_nome": "Gefrota – Tabela ANTT (Portaria SUROC 22/2026) + Rome2rio (distância)",
+     "fonte_url": "https://www.gefrota.com.br/piso-minimo-de-frete/tabela-antt",
+     "data_fonte": "2026-09-30",
+     "observacao": "Calculei os valores com a fórmula do piso (CCD × km + CC). Usei os coeficientes da Tabela A, carga geral. <cite index='6-3,6-4'>A tabela vale desde 30/09/2026 (Portaria SUROC/ANTT nº 22/2026).</cite> Para 5 eixos o coeficiente é 6,8284 R$/km + R$ 657,56. Para 6 eixos é 7,5347 R$/km + R$ 671,93. <cite index='49-2'>Usei a distância rodoviária de 3.015,4 km entre Porto Velho e Santos.</cite> Outra fonte indica 3.142 km, então o resultado varia um pouco. <cite index='3-2'>A fórmula do piso é CCD × distância + CC.</cite> Não achei cotação real de transportadora para esta rota. O frete de mercado pode ficar acima do piso. A ANTT tem tipo de carga 'conteinerizada' com coeficientes próprios, que não consegui consultar. Pedágios, seguro, GRIS e o retorno do vazio podem ficar fora desse valor."
+    },
+    {
+     "modal": "maritimo",
+     "empresa": "CMA CGM, Maersk, Hapag-Lloyd, ONE (tarifas indicativas listadas no Globy)",
+     "rota": "Santos (BRSSZ) → Rotterdam (NLRTM), contêiner 20 pés",
+     "preco_min": 2335,
+     "preco_max": 3396,
+     "moeda": "USD",
+     "unidade": "por contêiner 20 pés (frete marítimo base, porto a porto)",
+     "prazo": "18 a 22 dias (porto a porto, conforme o armador)",
+     "tipo": "tarifa_publicada",
+     "fonte_nome": "Globy – Freight Rates Brazil to Netherlands",
+     "fonte_url": "https://globy.com/freight-calculator/from-brazil/to-netherlands",
+     "data_fonte": "2026-11-28",
+     "observacao": "<cite index='14-1'>A página lista tarifas indicativas de 20 pés a partir de USD 2.335 (CMA CGM, com validade até 01/12/2026), USD 2.662 (Hapag-Lloyd, até 04/12/2026) e USD 3.396 (ONE, até 30/11/2026).</cite> A página não mostra a data de publicação. Usei a data da consulta e as validades das tarifas. Os valores são indicativos e a leitura do layout da página tem alguma ambiguidade. Não incluem THC, BAF/PSS, documentação, nem o pré-transporte Porto Velho → Santos. Com Incoterm FOB, o frete marítimo até Rotterdam é do comprador. O exportador paga o pré-transporte, o THC de origem e o desembaraço de exportação. Referência de mercado: <cite index='48-10'>a partir de 1º/12/2026, o PSS e tarifas FAK mais altas entram em vigor na rota Ásia–Europa.</cite> O efeito direto na rota Brasil–Europa não está confirmado."
+    },
+    {
+     "modal": "fluvial",
+     "empresa": "Hermasa, NorteCom, TransAmazonas e outras (sem tarifa pública)",
+     "rota": "Porto Velho (RO) → Itacoatiara/Manaus (AM) pela hidrovia do Madeira, com transbordo para navio de contêiner até Rotterdam",
+     "preco_min": null,
+     "preco_max": null,
+     "moeda": "BRL",
+     "unidade": "por contêiner 20 pés",
+     "prazo": "Porto Velho → Manaus: 5–6 dias descendo o rio (fonte sem data)",
+     "tipo": "referencia",
+     "fonte_nome": "TransAmazonas Logística – Travessia Balsa Porto Velho Manaus",
+     "fonte_url": "https://www.transamazonas.com.br/travessia-balsa-porto-velho-manaus-transporte-fluvial-de-carga-carro-moto-caminhao-picape/",
+     "data_fonte": "2026-11-28",
+     "observacao": "Não encontrei preço publicado de balsa para contêiner de 20 pés nesta rota. Os sites das operadoras só pedem orçamento e não divulgam tarifa. <cite index='26-8'>O tempo de viagem em condições normais é de 5–6 dias de Porto Velho a Manaus.</cite> <cite index='66-4'>A distância de navegação é de 1.239 km.</cite> <cite index='68-7'>Contêineres seguem de Manaus em navios de cabotagem e são transbordados no Canal do Panamá para a Europa.</cite> Esse roteiro vem de um texto antigo e precisa ser confirmado. O Porto de Itacoatiara é especializado em granéis e a fonte consultada indica movimentação de contêineres nula. Para café em contêiner, o transbordo provavelmente seria em Manaus. Peça orçamento de balsa e de cabotagem/longo curso Manaus → Rotterdam a Hermasa, NorteCom, TransAmazonas e aos armadores com serviço em Manaus."
+    },
+    {
+     "modal": "aereo",
+     "empresa": "WorldACD – média global do mercado (não é tarifa de companhia aérea)",
+     "rota": "Referência global de frete aéreo; origem América Central/Sul → Europa não publicada separadamente",
+     "preco_min": 3.49,
+     "preco_max": 3.49,
+     "moeda": "USD",
+     "unidade": "por kg (média global, semana 46: 9–15/11/2026)",
+     "prazo": "Não informado; voo direto ao destino, mais pré-transporte rodoviário até GRU/VCP",
+     "tipo": "referencia",
+     "fonte_nome": "Cargo Newswire / WorldACD Market Data",
+     "fonte_url": "https://cargonewswire.com/global-air-cargo-rates-rise-for-seventh-consecutive-week-as-capacity-tightens/",
+     "data_fonte": "2026-11-23",
+     "observacao": "<cite index='81-3'>A média mundial subiu 2% na semana, para US$ 3,49/kg, sétima alta seguida.</cite> <cite index='80-5'>A América Central e do Sul teve a maior alta regional, de 6%.</cite> Este número é um índice global, não uma cotação Porto Velho/Brasil → Amsterdam/Rotterdam. Não encontrei tarifa de companhia aérea ou agente de carga para essa rota. Só como ordem de grandeza: 19.200 kg × US$ 3,49/kg dá cerca de US$ 67 mil, sem sobretaxas, sem pré-transporte e sem despacho. O frete aéreo costuma ser inviável para café verde nesse peso. O destino aéreo provável seria Amsterdam (AMS), não Rotterdam."
+    }
+   ],
+   "resumo": "Para 320 sacas de café verde (19,2 t) em um contêiner de 20 pés, o caminho mais viável é rodoviário Porto Velho → Santos seguido de marítimo Santos → Rotterdam. O piso ANTT de referência é de R$ 21,2–23,4 mil por viagem (valor que calculei, não é cotação). As tarifas indicativas de 20 pés Santos → Rotterdam vão de USD 2.335 a 3.396. Não achei preço público de balsa na hidrovia do Madeira nem tarifa aérea específica, só o índice global de US$ 3,49/kg. Com Incoterm FOB, confirme com o agente de carga: (1) cotação real de carreta Porto Velho → Santos, incluindo seguro, pedágio e janela de entrada no terminal; (2) orçamento de balsa Porto Velho → Manaus e de cabotagem/longo curso a partir de Manaus como alternativa; (3) a validade das tarifas marítimas, que vencem entre 29/11 e 05/12, e os adicionais de dezembro (PSS, THC); (4) se o peso de 19,2 t mais a tara do contêiner cabe no limite rodoviário.",
+   "buscas_feitas": 9
+  }
+ ]
+}
