@@ -81,7 +81,7 @@ def executar() -> None:
                     c["reuniao"] = {"quando": m["assunto"][:160], "detalhe": " ".join(m["texto"].split())[:500], "registrado": estado.iso()}
                     c.setdefault("respostas", []).append({"data": estado.iso(), "classe": "reuniao",
                                                           "resumo": "Reunião marcada: " + m["assunto"][:140]})
-                    estado.evento(crm, "reuniao", c.get("segmento", ""), m["assunto"][:120])
+                    estado.evento(crm, "reuniao", c.get("segmento", ""), paises.nome(paises.codigo_do_contato(c)))  # sem nomes: o resumo é público
                     reunioes.append(f"{c.get('empresa') or end} ({end}), {paises.nome(paises.codigo_do_contato(c))}: {m['assunto'][:160]}")
                     mudou = True
                     break

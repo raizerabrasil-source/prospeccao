@@ -97,6 +97,8 @@ def _resumo(crm: dict) -> dict:
         "por_pais": dict(Counter(paises.codigo_do_contato(c) for c in cont)),
         "por_pais_contatados": dict(Counter(paises.codigo_do_contato(c) for c in cont if c.get("enviados"))),
         "por_pais_responderam": dict(Counter(paises.codigo_do_contato(c) for c in cont if c.get("respostas"))),
+        "por_pais_interessados": dict(Counter(paises.codigo_do_contato(c) for c in cont if c["status"] in ("interessado", "reuniao"))),
+        "por_pais_reunioes": dict(Counter(paises.codigo_do_contato(c) for c in cont if c["status"] == "reuniao")),
         "por_idioma": dict(Counter(idioma_do_contato(c) for c in cont)),
         "paises_ativos": len({paises.codigo_do_contato(c) for c in cont if c["status"] in STATUS_ATIVOS}),
         "iniciais_br": crm.get("iniciais_br", 0),
