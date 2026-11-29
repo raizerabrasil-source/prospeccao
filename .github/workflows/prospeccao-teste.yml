@@ -1,0 +1,92 @@
+name: Prospecção - Enviar e-mail de teste (só para o e-mail da empresa)
+
+# Manda UM e-mail da LIA, igual ao que um cliente receberia, para o e-mail da própria empresa.
+# Não usa a lista de contatos, não muda o CRM e não conta no limite do dia.
+
+on:
+  workflow_dispatch:
+    inputs:
+      idioma:
+        description: "Idioma do e-mail (en = clientes do exterior, pt = Brasil)"
+        type: choice
+        options: [en, pt]
+        default: en
+      segmento:
+        description: "Tipo de cliente"
+        type: choice
+        options: [distribuidores_cafe_intl, distribuidores_alimentos_intl, brasil_cafe_cacau_naturais]
+        default: distribuidores_cafe_intl
+      empresa:
+        description: "Nome da empresa fictícia do cliente"
+        type: string
+        default: "Green Bean Importers"
+      pais:
+        description: "País do cliente fictício (US, GB, FR, BR...)"
+        type: string
+        default: "US"
+
+permissions:
+  contents: read
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: prospeccao
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: prospeccao/requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Enviar o e-mail de teste
+        env:
+          SIMULAR: "0"
+          DADOS_DIR: ${{ github.workspace }}/prospeccao/dados-teste
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SMTP_SENHA: ${{ secrets.SMTP_SENHA }}
+          EMAIL_REMETENTE: ${{ vars.EMAIL_REMETENTE }}
+          NOME_REMETENTE: ${{ vars.NOME_REMETENTE }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          IMAP_HOST: ${{ vars.IMAP_HOST }}
+          LINK_AGENDA: ${{ vars.LINK_AGENDA }}
+          LINK_SITE: ${{ vars.LINK_SITE }}
+          RODAPE_EMPRESA: ${{ vars.RODAPE_EMPRESA }}
+          ASSUNTO_EMAIL: ${{ vars.ASSUNTO_EMAIL }}
+          T_IDIOMA: ${{ inputs.idioma }}
+          T_SEGMENTO: ${{ inputs.segmento }}
+          T_EMPRESA: ${{ inputs.empresa }}
+          T_PAIS: ${{ inputs.pais }}
+        run: |
+          mkdir -p "$DADOS_DIR"
+          python - <<'PY'
+          import os
+          from agente import arte, config, emailer, mensagens
+
+          destino = config.EMAIL_REMETENTE   # trava de segurança: só envia para o e-mail da própria empresa
+          if not destino:
+              raise SystemExit("EMAIL_REMETENTE não configurado.")
+          idioma = os.environ["T_IDIOMA"]
+          contato = {"id": "teste", "email": destino, "status": "novo",
+                     "empresa": os.environ["T_EMPRESA"].strip() or "Green Bean Importers",
+                     "segmento": os.environ["T_SEGMENTO"],
+                     "pais": (os.environ["T_PAIS"].strip() or ("BR" if idioma == "pt" else "US")).upper(),
+                     "idioma": idioma}
+          t = mensagens.escrever([(contato, "inicial")])[0]
+          usado = t.get("idioma_usado", idioma)
+          msg = emailer.montar(destino, "[TESTE] " + t["assunto"], t["corpo"], idioma=usado,
+                               arte=arte.escolher(1, usado))
+          print("Para:", destino)
+          print("Assunto:", msg["Subject"])
+          print()
+          print(msg.get_body(("plain",)).get_content())
+          emailer.enviar(msg)
+          print("\nE-mail de teste enviado para", destino)
+          PY
