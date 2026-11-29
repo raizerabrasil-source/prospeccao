@@ -17,7 +17,7 @@ def perguntar_json(sistema: str, pedido: str, modelo: str | None = None,
                  "content-type": "application/json"},
         json={"model": modelo or config.MODELO_CRIATIVO, "max_tokens": max_tokens,
               "system": sistema, "messages": [{"role": "user", "content": pedido}]},
-        timeout=180,
+        timeout=600 if max_tokens > 6000 else 180,
     )
     texto = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
     if resp.get("stop_reason") == "max_tokens":

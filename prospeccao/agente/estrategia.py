@@ -164,12 +164,12 @@ importadores, distribuidores, torrefações, indústrias e varejo no Brasil e no
 comunidades extrativistas, rastreabilidade, comércio justo. Site: {site}.
 Com base na auditoria técnica e nos dados, responda SOMENTE em JSON (português, exceto as palavras-chave e textos nos idiomas dos mercados):
 {{"nota": 0-100, "resumo": "3 frases", "prioridades": ["5 ações mais importantes, simples, em ordem"],
-"palavras_chave": [{{"idioma":"en|pt|es|de|fr|it|ar|zh|ja","mercado":"ex.: EUA","palavra":"...","intencao":"compra B2B|informação|marca","volume":"alto|medio|baixo","pagina_alvo":"página do site que deve ranquear"}}] (25 a 35, cobrindo os produtos e os mercados mais promissores),
+"palavras_chave": [{{"idioma":"en|pt|es|de|fr|it|ar|zh|ja","mercado":"ex.: EUA","palavra":"...","intencao":"compra B2B|informação|marca","volume":"alto|medio|baixo","pagina_alvo":"página do site que deve ranquear"}}] (20 a 25, cobrindo os produtos e os mercados mais promissores),
 "metas_paginas": [{{"pagina":"url ou nome","title":"<=60 caracteres","description":"<=155 caracteres","h1":"..."}}] (para as páginas auditadas e as que devem ser criadas),
 "paginas_novas": [{{"titulo":"...","idioma":"...","palavra":"...","por_que":"..."}}] (6 a 10),
-"conteudos": [{{"titulo":"artigo/blog","idioma":"...","palavra":"...","esboco":["tópicos"]}}] (8),
+"conteudos": [{{"titulo":"artigo/blog","idioma":"...","palavra":"...","esboco":["3 tópicos curtos"]}}] (6),
 "canais_leads": [{{"canal":"ex.: Google Business Profile, LinkedIn, Alibaba, Tridge, Europages, ApexBrasil, feiras","acao":"o que fazer","custo":"grátis|baixo|médio","prazo":"dias"}}] (8 a 12, foco em captar importadores no mundo),
-"jsonld": "código JSON-LD schema.org Organization + produtos para colar no site (string)",
+"jsonld": {{objeto JSON-LD schema.org do tipo Organization com makesOffer dos produtos, curto}},
 "utm": "como nomear os links por canal (utm_source/medium/campaign) para saber de onde vêm os leads"}}"""
 
 PLA_PERSONA = """Você é o PLA, estrategista sênior de crescimento (ex-diretor comercial de exportadora de alimentos e consultor de
@@ -184,6 +184,20 @@ diga o que medir. Responda SOMENTE em JSON:
 "campanhas":[{{"tema":"...","publico":"...","mensagem":"...","canais":"...","mes":"..."}}] (4),
 "precos":["observações sobre preço e margem de {margem}% por produto"],
 "riscos":[{{"risco":"...","plano_b":"..."}}] (3 a 5)}}"""
+
+
+def pedir(persona: str, pedido: str, simulado: dict) -> dict:
+    """Pede JSON ao Claude; se vier cortado ou inválido, tenta de novo pedindo resposta mais curta."""
+    ultimo = None
+    for tentativa, extra in enumerate(("", "\n\nIMPORTANTE: a resposta anterior ficou longa demais ou com JSON inválido. Responda com JSON VÁLIDO e MAIS CURTO (metade dos itens), sem comentários.")):
+        try:
+            r = perguntar_json(persona + extra, pedido, max_tokens=16000, simulado=simulado)
+            if r:
+                return r
+        except Exception as e:
+            ultimo = e
+            print(f"Claude (tentativa {tentativa + 1}) falhou: {str(e)[:300]}")
+    raise ultimo or ValueError("resposta vazia")
 
 
 # ---------------------------------------------------------------- Dados da empresa
@@ -297,16 +311,16 @@ def main() -> None:
         audit = {"site": SITE, "erro": str(e), "paginas": [], "problemas": []}; erros.append(f"Auditoria do site: {e}")
     paginas_resumo = [{k: p.get(k) for k in ("url", "status", "titulo", "descricao", "h1", "imagens_sem_alt", "imagens", "hreflang", "dados_estruturados", "palavras", "segundos", "kb", "amostra_texto")} for p in audit.get("paginas", [])]
     try:
-        seo = perguntar_json(SEO_PERSONA.format(site=SITE), "Auditoria técnica do site:\n" + json.dumps({**{k: v for k, v in audit.items() if k != "paginas"}, "paginas": paginas_resumo}, ensure_ascii=False)[:60000],
-                             max_tokens=12000, simulado=SEO_SIM)
+        seo = pedir(SEO_PERSONA.format(site=SITE), "Auditoria técnica do site:\n" + json.dumps({**{k: v for k, v in audit.items() if k != "paginas"}, "paginas": paginas_resumo}, ensure_ascii=False)[:40000], SEO_SIM)
+        if isinstance(seo.get("jsonld"), (dict, list)):
+            seo["jsonld"] = json.dumps(seo["jsonld"], ensure_ascii=False, indent=1)
     except Exception as e:
         seo = {"nota": audit.get("nota_tecnica"), "resumo": "A análise do Claude falhou hoje; a auditoria técnica está abaixo.", "prioridades": [], "erro": str(e)}; erros.append(f"SEO (Claude): {e}")
     seo["auditoria"] = audit
     dados = numeros_empresa()
     try:
-        pla = perguntar_json(PLA_PERSONA.format(margem=int(MARGEM_ALVO)), "Números da empresa hoje:\n" + json.dumps(dados, ensure_ascii=False, default=str)[:50000] +
-                             "\n\nResumo do SEO:\n" + json.dumps({k: seo.get(k) for k in ("nota", "resumo", "prioridades", "canais_leads")}, ensure_ascii=False)[:8000],
-                             max_tokens=12000, simulado=PLA_SIM)
+        pla = pedir(PLA_PERSONA.format(margem=int(MARGEM_ALVO)), "Números da empresa hoje:\n" + json.dumps(dados, ensure_ascii=False, default=str)[:40000] +
+                    "\n\nResumo do SEO:\n" + json.dumps({k: seo.get(k) for k in ("nota", "resumo", "prioridades", "canais_leads")}, ensure_ascii=False)[:8000], PLA_SIM)
     except Exception as e:
         pla = {"manchete": "A análise estratégica falhou hoje.", "plano": {}, "erro": str(e)}; erros.append(f"PLA (Claude): {e}")
     agora = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -325,6 +339,8 @@ def main() -> None:
                          html_email(seo, pla), remetente_nome="PLA · Estratégia Raizêra")
     except Exception as e:
         print("E-mail falhou:", e)
+    for e in erros:
+        print("ERRO:", e[:500])
     print("Pronto.", status)
 
 
