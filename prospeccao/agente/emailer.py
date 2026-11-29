@@ -13,10 +13,12 @@ from . import config, idiomas
 CAIXA_SIMULADA: list = []   # em simulação, os e-mails "enviados" ficam aqui
 
 
-def _rodape_texto(idioma: str = "pt") -> str:
-    """Rodapé com identificação da empresa (nome, CNPJ, endereço) e a saída em um clique, no idioma do e-mail."""
-    return (f"\n\n--\n{config.NOME_REMETENTE}\n{config.RODAPE_EMPRESA}\n"
-            f"WhatsApp {config.WHATSAPP} · {config.LINK_SITE}\n\n" + idiomas.rodape(idioma))
+def _rodape_texto(idioma: str = "pt", descadastro: bool = True) -> str:
+    """Rodapé com identificação da empresa (nome, CNPJ, endereço) e, nos e-mails de prospecção, a saída em um clique.
+    Nas respostas a quem escreveu para nós (descadastro=False), o aviso "encontramos seu contato... responda STOP" não entra."""
+    base = (f"\n\n--\n{config.NOME_REMETENTE}\n{config.RODAPE_EMPRESA}\n"
+            f"WhatsApp {config.WHATSAPP} · {config.LINK_SITE}")
+    return base + ("\n\n" + idiomas.rodape(idioma) if descadastro else "")
 
 
 def _html(corpo: str, rodape: str, cid: str, alt: str, idioma: str = "pt") -> str:
@@ -34,7 +36,7 @@ def _html(corpo: str, rodape: str, cid: str, alt: str, idioma: str = "pt") -> st
 
 
 def montar(destino: str, assunto: str, corpo: str, responder_a: dict | None = None,
-           idioma: str = "pt", arte: Path | None = None) -> EmailMessage:
+           idioma: str = "pt", arte: Path | None = None, descadastro: bool = True) -> EmailMessage:
     msg = EmailMessage()
     dominio = (config.EMAIL_REMETENTE.split("@")[-1] or "agente.local")
     msg["From"] = formataddr((config.NOME_REMETENTE, config.EMAIL_REMETENTE or "simulado@agente.local"))
@@ -45,7 +47,7 @@ def montar(destino: str, assunto: str, corpo: str, responder_a: dict | None = No
     if responder_a:
         msg["In-Reply-To"] = responder_a["message_id"]
         msg["References"] = responder_a.get("references", "") + " " + responder_a["message_id"]
-    rodape = _rodape_texto(idioma)
+    rodape = _rodape_texto(idioma, descadastro)
     msg.set_content(corpo.strip() + rodape)
     if arte and Path(arte).exists():
         cid = make_msgid(domain=dominio)
