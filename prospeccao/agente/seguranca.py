@@ -149,11 +149,18 @@ def auditar_dependencias() -> list:
     except Exception:
         return []
     deps = j.get("dependencies", j) if isinstance(j, dict) else j
-    out = []
+    pacotes = {}
     for d in deps:
         for v in d.get("vulns", []):
-            out.append({"gravidade": "media", "tipo": f"Biblioteca vulnerável: {d.get('name')} {d.get('version')}", "arquivo": "prospeccao/requirements.txt", "linha": 0,
-                        "trecho": v.get("id", ""), "como_resolver": f"Atualize para {', '.join(v.get('fix_versions', [])) or 'a versão mais nova'} no requirements.txt."})
+            p = pacotes.setdefault((d.get("name"), d.get("version")), {"ids": set(), "fix": set()})
+            p["ids"].add(v.get("id", "")); p["fix"].update(v.get("fix_versions", []))
+    def ver(x):
+        return tuple(int(n) if n.isdigit() else 0 for n in re.split(r"[.\-]", x))
+    out = []
+    for (nome, versao), p in pacotes.items():
+        alvo = max(p["fix"], key=ver) if p["fix"] else "a versão mais nova"
+        out.append({"gravidade": "media", "tipo": f"Biblioteca vulnerável: {nome} {versao} ({len(p['ids'])} falha(s) conhecida(s))", "arquivo": "prospeccao/requirements.txt", "linha": 0,
+                    "trecho": ", ".join(sorted(p["ids"]))[:200], "como_resolver": f"Atualize para {nome}=={alvo} no requirements.txt."})
     return out
 
 
