@@ -24,6 +24,10 @@ on:
         description: "País do cliente fictício (US, GB, FR, BR...)"
         type: string
         default: "US"
+      resposta_cliente:
+        description: "Opcional: escreva aqui a RESPOSTA do cliente fictício para testar como a LIA responde (ex.: Yes, please send the quotation). Vazio = manda o 1º e-mail."
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -64,11 +68,12 @@ jobs:
           T_SEGMENTO: ${{ inputs.segmento }}
           T_EMPRESA: ${{ inputs.empresa }}
           T_PAIS: ${{ inputs.pais }}
+          T_RESPOSTA: ${{ inputs.resposta_cliente }}
         run: |
           mkdir -p "$DADOS_DIR"
           python - <<'PY'
-          import os
-          from agente import arte, config, emailer, mensagens
+          import json, os
+          from agente import arte, claude, config, emailer, idiomas, mensagens, respostas
 
           destino = config.EMAIL_REMETENTE   # trava de segurança: só envia para o e-mail da própria empresa
           if not destino:
@@ -79,6 +84,30 @@ jobs:
                      "segmento": os.environ["T_SEGMENTO"],
                      "pais": (os.environ["T_PAIS"].strip() or ("BR" if idioma == "pt" else "US")).upper(),
                      "idioma": idioma}
+          resp = os.environ.get("T_RESPOSTA", "").strip()
+          if resp:
+              # Testa a 2ª etapa: a LIA lê a resposta do cliente, classifica e responde (como faz a tarefa "Ler e responder e-mails").
+              assunto = "Re: [TESTE] " + (config.assunto_inicial(idioma) or "Raizera")
+              itens = [{"n": 0, "empresa": contato["empresa"], "pais": contato["pais"], "assunto": assunto, "texto": resp}]
+              d = claude.perguntar_json(
+                  respostas.SISTEMA, "E-mails recebidos:\n" + json.dumps(itens, ensure_ascii=False, indent=1)
+                  + '\n\nDevolva {"respostas": [{"n": 0, "classe": "...", "resumo": "uma frase", "resposta": "texto ou vazio", "idioma": "código do idioma da resposta"}]}',
+                  modelo=config.MODELO_RAPIDO,
+                  simulado={"respostas": [{"n": 0, "classe": "interessado", "resumo": resp[:80], "resposta": "Thank you!"}]},
+              ).get("respostas", [{}])[0]
+              print("Resposta do cliente:", resp)
+              print("Classificação da LIA:", d.get("classe"), "-", d.get("resumo", ""))
+              texto = (d.get("resposta") or "").strip()
+              if not texto:
+                  print("A LIA não responderia este e-mail (deixa para a equipe). Nada enviado.")
+                  raise SystemExit(0)
+              usado = d.get("idioma") if idiomas.conhecido(d.get("idioma")) else idioma
+              msg = emailer.montar(destino, assunto, texto, idioma=usado)
+              print("\nResposta da LIA:\n" + msg.get_body(("plain",)).get_content())
+              emailer.enviar(msg)
+              print("\nResposta de teste enviada para", destino)
+              raise SystemExit(0)
+
           t = mensagens.escrever([(contato, "inicial")])[0]
           usado = t.get("idioma_usado", idioma)
           msg = emailer.montar(destino, "[TESTE] " + t["assunto"], t["corpo"], idioma=usado,
