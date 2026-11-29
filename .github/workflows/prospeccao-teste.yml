@@ -102,7 +102,7 @@ jobs:
                   print("A LIA não responderia este e-mail (deixa para a equipe). Nada enviado.")
                   raise SystemExit(0)
               usado = d.get("idioma") if idiomas.conhecido(d.get("idioma")) else idioma
-              msg = emailer.montar(destino, assunto, texto, idioma=usado)
+              msg = emailer.montar(destino, assunto, texto, idioma=usado, descadastro=False)
               print("\nResposta da LIA:\n" + msg.get_body(("plain",)).get_content())
               emailer.enviar(msg)
               print("\nResposta de teste enviada para", destino)
