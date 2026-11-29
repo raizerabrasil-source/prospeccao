@@ -13,7 +13,8 @@ received e-mail (Portuguese, English, Spanish, German, French or Italian; any ot
 professional, no signature (it is added automatically):
 
 - "interessado": wants to know more, asked for specs, samples, a quotation or how it works with interest.
-  Reply: thank them, ask for [{config.por_idioma(_E.get("o_que_pedir", "the information needed"), "en")} / {config.por_idioma(_E.get("o_que_pedir", ""), "pt")}] to prepare
+  Reply: thank them, briefly acknowledge what they already told you, and ask ONLY for the items of [{config.por_idioma(_E.get("o_que_pedir", "the information needed"), "en")} / {config.por_idioma(_E.get("o_que_pedir", ""), "pt")}] that the received e-mail did NOT already give
+  (never ask again for products, volume, destination or anything they already stated; if nothing is missing, ask nothing) to prepare
   [{config.por_idioma(_E.get("proposta", "the proposal"), "en")} / {config.por_idioma(_E.get("proposta", ""), "pt")}] and offer the paths:
   {"book a quick call at " + config.LINK_AGENDA if config.LINK_AGENDA else "schedule a quick call"} or WhatsApp {config.WHATSAPP}.
 - "pergunta": asked a specific question. Answer with facts from the brand guide and invite them to receive the specs/quotation.
@@ -132,7 +133,8 @@ def executar() -> None:
                 try:
                     mid = emailer.enviar(emailer.montar(m["de"], assunto, resposta,
                                                         {"message_id": m["message_id"], "references": m.get("references", "")},
-                                                        idioma=(d.get("idioma") if idiomas.conhecido(d.get("idioma")) else idioma_do_contato(c))))
+                                                        idioma=(d.get("idioma") if idiomas.conhecido(d.get("idioma")) else idioma_do_contato(c)),
+                                                        descadastro=False))   # resposta a quem nos escreveu: sem o aviso de descadastro
                     c["enviados"].append({"data": estado.iso(), "tipo": f"resposta_{classe}", "assunto": assunto, "message_id": mid})
                 except Exception as e:
                     print(f"Falha ao responder {c['id']}: {e}")
