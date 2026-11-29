@@ -1,0 +1,52 @@
+name: Estratégia - PLA (plano de ação) e SEO (captação de leads)
+
+# Roda toda segunda às 8h17 (Brasília) e quando você pede pelo painel (abas Estratégia e SEO).
+on:
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: "Simular (sem Claude e sem e-mail)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estrategia
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: prospeccao
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: prospeccao/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: PLA e SEO analisam e mandam o relatório
+        env:
+          SIMULAR: ${{ inputs.simular && '1' || '0' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PAINEL_SENHA: ${{ secrets.PAINEL_SENHA }}
+          PLANILHA_CHAVE: ${{ secrets.PLANILHA_CHAVE }}
+          PLANILHA_URL: "https://script.google.com/macros/s/AKfycby2ZLDoV52M-u5zBCLrvotDGqIb3IMLMIcHMXBlG5N189S9as06iJyCjLnfOtmXk1ux/exec"
+          SMTP_SENHA: ${{ secrets.SMTP_SENHA }}
+          EMAIL_REMETENTE: ${{ vars.EMAIL_REMETENTE }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          IMAP_HOST: ${{ vars.IMAP_HOST }}
+          FIN_EMAIL: ${{ vars.FIN_EMAIL }}
+          ALERTA_EMAIL: ${{ vars.ALERTA_EMAIL }}
+          LINK_SITE: ${{ vars.LINK_SITE }}
+          MARGEM_ALVO: ${{ vars.MARGEM_ALVO }}
+        run: python -m agente.estrategia
