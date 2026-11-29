@@ -120,7 +120,7 @@ def detalhar(tipo: str, cid) -> dict:
 def contas_olist(cache: dict) -> tuple[list, list]:
     avisos = []
     if not OLIST:
-        return [], ["Token do Olist não cadastrado (segredo OLIST_TOKEN): sem contas a pagar e a receber."]
+        return [], ["Sem token do Olist (o plano Avance não tem API): a AMA usa as planilhas exportadas que estão na pasta do Drive."]
     ini = (HOJE.replace(day=1) - timedelta(days=366)).replace(day=1)
     fim = HOJE + timedelta(days=125)
     todas, novos = [], 0
@@ -145,6 +145,162 @@ def contas_olist(cache: dict) -> tuple[list, list]:
         avisos.append("Muitas contas novas: detalhei parte hoje e o restante entra nas próximas análises.")
     print(f"Olist: {len(todas)} contas ({novos} detalhadas agora)")
     return todas, avisos
+
+
+# ---------------------------------------------------------------- Planilhas exportadas do Olist (plano sem API)
+
+import csv
+import hashlib
+import io
+import unicodedata
+
+
+def _norm(x) -> str:
+    return unicodedata.normalize("NFD", str(x or "")).encode("ascii", "ignore").decode().lower().strip()
+
+
+def _num_br(x) -> float:
+    if x is None or x == "":
+        return 0.0
+    if isinstance(x, (int, float)):
+        return float(x)
+    s = str(x).strip().replace("R$", "").replace("\xa0", "").replace(" ", "")
+    neg = s.startswith("-") or (s.startswith("(") and s.endswith(")"))
+    s = s.strip("-()")
+    if "," in s:
+        s = s.replace(".", "").replace(",", ".")
+    try:
+        v = float(s)
+    except ValueError:
+        return 0.0
+    return -v if neg else v
+
+
+def _data(x) -> date | None:
+    if isinstance(x, datetime):
+        return x.date()
+    if isinstance(x, date):
+        return x
+    t = str(x or "").strip()[:10]
+    for f in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y", "%d/%m/%y"):
+        try:
+            return datetime.strptime(t, f).date()
+        except ValueError:
+            pass
+    return None
+
+
+COLUNAS = [  # (campo, padrões) — a ordem importa: o primeiro que casar fica com a coluna
+    ("id", [r"^id$", r"^id ", r"^codigo$"]), ("vencimento", [r"venc"]),
+    ("pagamento", [r"data (de |do |da )?(pag|receb|liquid|baixa|quita)", r"^(pagamento|recebimento|liquidacao)$", r"^pago em", r"^recebido em"]),
+    ("competencia", [r"compet"]), ("emissao", [r"emiss", r"^data$", r"data (de )?(cadastro|lancamento|inclus)"]),
+    ("nome", [r"fornecedor", r"cliente", r"contato", r"^nome", r"razao", r"favorecido", r"sacado"]),
+    ("historico", [r"histor", r"descri", r"observ"]), ("categoria", [r"categ", r"plano de contas"]),
+    ("valor", [r"^valor$", r"^valor (original|documento|da conta|do documento|total|bruto)", r"^valor"]),
+    ("saldo", [r"saldo", r"em aberto", r"a pagar$", r"a receber$"]), ("pago", [r"valor (pago|recebido|liquid)", r"^pago$", r"^recebido$"]),
+    ("situacao", [r"situa", r"status"]), ("numero", [r"n.? ?doc", r"numero", r"documento"]),
+]
+
+
+def mapear_colunas(cab: list) -> dict:
+    m, usadas = {}, set()
+    for campo, pads in COLUNAS:
+        for pad in pads:
+            for i, h in enumerate(cab):
+                if i in usadas or not re.search(pad, h):
+                    continue
+                if campo == "valor" and re.search(r"pago|receb|saldo|juros|desc|multa|liquid", h):
+                    continue
+                m[campo] = i; usadas.add(i); break
+            if campo in m:
+                break
+    return m
+
+
+def mapear_com_ia(cab: list, amostra: list) -> dict:
+    if config.SIMULAR or not config.ANTHROPIC_API_KEY:
+        return {}
+    texto = ("Planilha de contas a pagar/receber exportada do Olist ERP. Cabeçalho (índice: nome):\n"
+             + "\n".join(f"{i}: {h}" for i, h in enumerate(cab)) + "\nExemplos de linhas:\n" + json.dumps(amostra[:3], ensure_ascii=False, default=str)
+             + "\nResponda só JSON com o índice de cada campo (ou null): {\"id\",\"vencimento\",\"pagamento\",\"competencia\",\"emissao\",\"nome\","
+               "\"historico\",\"categoria\",\"valor\",\"saldo\",\"pago\",\"situacao\",\"numero\"}")
+    try:
+        resp = chamar("POST", "https://api.anthropic.com/v1/messages", timeout=120,
+                      headers={"x-api-key": config.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                      json={"model": config.MODELO_RAPIDO, "max_tokens": 600, "messages": [{"role": "user", "content": texto}]})
+        txt = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+        return {k: int(v) for k, v in json.loads(re.search(r"\{.*\}", txt, re.S).group(0)).items() if isinstance(v, int)}
+    except Exception:
+        return {}
+
+
+def ler_planilha(nome: str, mime: str, b64: str) -> tuple[list, str]:
+    """Lê a planilha exportada do Olist (CSV ou Excel) e devolve as contas no formato da AMA."""
+    raw = base64.b64decode(b64)
+    if "sheet" in mime or "excel" in mime and not nome.lower().endswith(".csv") or nome.lower().endswith((".xlsx", ".xlsm")):
+        import openpyxl
+        wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+        linhas = [list(r) for r in wb.active.iter_rows(values_only=True)]
+    else:
+        txt = ""
+        for enc in ("utf-8-sig", "cp1252", "latin-1"):
+            try:
+                txt = raw.decode(enc); break
+            except UnicodeDecodeError:
+                continue
+        am = txt[:6000]
+        sep = max([";", ",", "\t"], key=am.count)
+        linhas = list(csv.reader(io.StringIO(txt), delimiter=sep))
+    ini = 0
+    for i, r in enumerate(linhas[:20]):
+        h = [_norm(c) for c in r]
+        if any("venc" in c for c in h) and any("valor" in c for c in h):
+            ini = i; break
+    cab = [_norm(c) for c in (linhas[ini] if linhas else [])]
+    dados = [r for r in linhas[ini + 1:] if any(str(c or "").strip() for c in r)]
+    m = mapear_colunas(cab)
+    if "vencimento" not in m or "valor" not in m:
+        m = {**m, **mapear_com_ia(cab, dados)}
+    if "vencimento" not in m or "valor" not in m:
+        return [], f"{nome}: não reconheci as colunas de vencimento e valor."
+    n = _norm(nome)
+    tipo = "pagar" if "pagar" in n else "receber" if "receber" in n else ("pagar" if any("fornecedor" in c for c in cab) else "receber" if any("cliente" in c for c in cab) else "")
+    if not tipo:
+        return [], f"{nome}: coloque 'pagar' ou 'receber' no nome do arquivo para a AMA saber o tipo."
+    g = lambda r, k: r[m[k]] if k in m and m[k] < len(r) else None
+    contas = []
+    for r in dados:
+        venc, valor = _data(g(r, "vencimento")), abs(_num_br(g(r, "valor")))
+        if not venc or not valor:
+            continue
+        sit_txt = _norm(g(r, "situacao"))
+        if "saldo" in m:
+            saldo = abs(_num_br(g(r, "saldo")))
+        elif "pago" in m:
+            saldo = max(0.0, valor - abs(_num_br(g(r, "pago"))))
+        else:
+            saldo = 0.0 if re.search(r"pag|receb|liquid|quit|baixad", sit_txt) and "parcial" not in sit_txt else valor
+        if "cancel" in sit_txt:
+            sit = "cancelado"
+        elif saldo <= 0.005:
+            sit = "pago"
+        elif saldo < valor - 0.005:
+            sit = "parcial"
+        else:
+            sit = "aberto"
+        comp_txt = str(g(r, "competencia") or "")
+        mc = re.search(r"(\d{1,2})/(\d{4})", comp_txt)
+        dc = _data(g(r, "competencia"))
+        competencia = f"{mc.group(2)}-{int(mc.group(1)):02d}" if mc and not dc else (dc.strftime("%Y-%m") if dc else "")
+        pag = _data(g(r, "pagamento"))
+        ident = str(g(r, "id") or "").strip()
+        if not ident:
+            ident = hashlib.sha1(f"{g(r, 'nome')}|{venc}|{valor}|{g(r, 'historico')}|{g(r, 'numero')}".encode()).hexdigest()[:12]
+        contas.append({"id": f"{tipo}:{ident}", "tipo": tipo, "nome": str(g(r, "nome") or ""), "historico": str(g(r, "historico") or ""),
+                       "doc": str(g(r, "numero") or ""), "emissao": iso(_data(g(r, "emissao"))), "vencimento": iso(venc),
+                       "pagamento": iso(pag), "valor": round(valor, 2), "saldo": round(saldo, 2), "situacao": sit,
+                       "categoria": str(g(r, "categoria") or ""), "competencia": competencia, "origem": "Olist (planilha)"})
+    return contas, ""
 
 
 # ---------------------------------------------------------------- Planilha / Drive (Apps Script)
@@ -194,10 +350,21 @@ def ler_documentos(cache: dict) -> tuple[list, list, str]:
         vivos.add(chave)
         if chave in cache or not a.get("base64"):
             continue
+        mime = a.get("mime", "application/pdf")
+        if re.search(r"csv|sheet|excel|text/plain", mime) or a["nome"].lower().endswith((".csv", ".xlsx", ".xls")):
+            try:
+                contas, erro = ler_planilha(a["nome"], mime, a["base64"])
+            except Exception as e:
+                contas, erro = [], f"{a['nome']}: não consegui ler ({e})."
+            if erro:
+                avisos.append(erro)
+            cache[chave] = {"arquivo": a["nome"], "link": a.get("link", ""), "tipo_arquivo": "planilha", "contas": contas,
+                            "modificado": a["modificado"], "lido_em": iso(HOJE), "resumo": f"{len(contas)} lançamento(s)"}
+            print(f"Planilha do Olist: {a['nome']} → {len(contas)} lançamentos")
+            continue
         if config.SIMULAR or not config.ANTHROPIC_API_KEY:
             cache[chave] = {"arquivo": a["nome"], "link": a.get("link", ""), "obrigacoes": [], "resumo": "(não lido: simulação ou sem chave do Claude)"}
             continue
-        mime = a.get("mime", "application/pdf")
         bloco = ({"type": "document", "source": {"type": "base64", "media_type": "application/pdf", "data": a["base64"]}} if "pdf" in mime else
                  {"type": "image", "source": {"type": "base64", "media_type": mime, "data": a["base64"]}})
         try:
@@ -321,7 +488,7 @@ def montar(contas: list, docs: list, saldo_atual: float | None, saldo_data: str)
     real = {k: defaultdict(float) for k in meses}
     for c in ativas:
         pago = c["valor"] - c["saldo"] if c["situacao"] in ("pago", "parcial") else 0
-        k = mes(c["vencimento"])
+        k = mes(c.get("pagamento") or c["vencimento"])
         g = grupo(c["linha"])
         if pago and k in real and g:
             sinal = 1 if c["tipo"] == "receber" else -1
@@ -547,6 +714,17 @@ def main() -> None:
         docs, av, pasta = ler_documentos(cache_docs); avisos += av
     except Exception as e:
         docs, pasta = [], ""; erros.append(f"Documentos gov.br: {e}")
+    planilhas = sorted([d for d in docs if d.get("tipo_arquivo") == "planilha"], key=lambda d: d.get("modificado", ""))
+    docs = [d for d in docs if d.get("tipo_arquivo") != "planilha"]
+    if planilhas:
+        porid = {c["id"]: c for c in contas}
+        for d in planilhas:
+            for c in d.get("contas", []):
+                porid[c["id"]] = dict(c)
+        contas = list(porid.values())
+        avisos[:] = [a for a in avisos if "Sem token do Olist" not in a]
+    elif not OLIST and not (config.SIMULAR and not OLIST):
+        avisos.append("Nenhuma planilha do Olist na pasta: exporte Contas a pagar e Contas a receber (CSV) e coloque na pasta do Drive.")
     cfg = config_planilha()
     saldo = cfg.get("fin_saldo")
     saldo = num(saldo) if saldo not in (None, "") else None
@@ -573,7 +751,8 @@ def main() -> None:
         rel["analise"] = {"manchete": "A leitura estratégica falhou hoje; os números estão atualizados.", "saude": "amarelo", "leitura": [str(e)], "alertas": [], "plano": []}
     rel.update(atualizado_em=datetime.now(timezone.utc).isoformat(timespec="seconds"), pasta_govbr=pasta, demonstracao=bool(config.SIMULAR and not OLIST),
                _cache_detalhes=cache_det, _cache_docs=cache_docs, _mapa_categorias=mapa)
-    status = {"atualizado_em": rel["atualizado_em"], "olist": bool(OLIST), "docs_govbr": len(docs), "contas": len(contas),
+    rel["planilhas_olist"] = [{"arquivo": d.get("arquivo"), "link": d.get("link"), "lancamentos": len(d.get("contas", [])), "lido_em": d.get("lido_em")} for d in planilhas]
+    status = {"atualizado_em": rel["atualizado_em"], "olist": bool(OLIST) or bool(planilhas), "planilhas_olist": len(planilhas), "docs_govbr": len(docs), "contas": len(contas),
               "saude": rel["analise"].get("saude"), "erros": len(erros), "demonstracao": rel["demonstracao"]}
     publicar(rel, status)
     try:
