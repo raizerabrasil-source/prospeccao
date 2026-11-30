@@ -92,6 +92,33 @@ def carregar() -> dict:
     return crm
 
 
+def _metricas(cont: list) -> dict:
+    """Números da prospecção prontos para o painel e para o PLA (sem dados pessoais).
+    Aberturas NÃO são medidas (rastreio exige consentimento no Reino Unido/UE e dá números pouco confiáveis)."""
+    def bloco(cs: list) -> dict:
+        contatados = [c for c in cs if c.get("enviados")]
+        responderam = [c for c in cs if c.get("respostas")]
+        interessados = [c for c in cs if c["status"] in ("interessado", "reuniao")]
+        reunioes = [c for c in cs if c["status"] == "reuniao"]
+        pct = lambda n: round(100 * n / len(contatados), 1) if contatados else 0.0
+        return {"contatos": len(cs), "contatados": len(contatados),
+                "emails_enviados": sum(len(c.get("enviados") or []) for c in cs),
+                "responderam": len(responderam), "interessados": len(interessados), "reunioes": len(reunioes),
+                "sem_interesse": sum(1 for c in cs if c["status"] == "descartado"),
+                "descadastros": sum(1 for c in cs if c["status"] == "descadastrado"),
+                "devolvidos": sum(1 for c in cs if c["status"] == "invalido"),
+                "taxa_resposta_%": pct(len(responderam)), "taxa_interesse_%": pct(len(interessados)),
+                "taxa_reuniao_%": pct(len(reunioes))}
+    por_pais, por_seg = {}, {}
+    for c in cont:
+        por_pais.setdefault(paises.codigo_do_contato(c), []).append(c)
+        por_seg.setdefault(c.get("segmento") or "outros", []).append(c)
+    return {"geral": bloco(cont),
+            "por_pais": {k: bloco(v) for k, v in sorted(por_pais.items())},
+            "por_segmento": {k: bloco(v) for k, v in sorted(por_seg.items())},
+            "observacao": "aberturas não são medidas; contam respostas, interesse, reuniões, devolvidos e descadastros"}
+
+
 def _resumo(crm: dict) -> dict:
     from . import fila
     cont = list(crm["contatos"].values())
@@ -109,6 +136,7 @@ def _resumo(crm: dict) -> dict:
     return {
         "atualizado_em": iso(),
         "total_contatos": len(cont),
+        "metricas": _metricas(cont),
         "com_email": sum(1 for c in cont if c.get("email")),
         "por_status": dict(por_status),
         "por_segmento": {k: dict(v) for k, v in por_seg.items()},
