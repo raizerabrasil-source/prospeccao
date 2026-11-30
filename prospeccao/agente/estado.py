@@ -5,6 +5,8 @@ para o repositório não crescer). Como o repositório é público:
 - resumo.json         -> só números e eventos sem dados pessoais (alimenta o painel);
 - crm.enc             -> todos os contatos, CRIPTOGRAFADOS com PAINEL_SENHA;
 - interessados.enc    -> interessados e reuniões, criptografados (o painel abre com a senha).
+- interessados-painel.enc -> a mesma lista, cifrada com a chave pública do painel (chave-publica-painel.txt):
+                       abre sozinha depois do login do painel, sem pedir outra senha.
 """
 import base64
 import json
@@ -56,6 +58,23 @@ def decifrar(texto: str):
     o = json.loads(texto)
     d = lambda k: base64.b64decode(o[k])
     return json.loads(AESGCM(_chave(d("salt"))).decrypt(d("iv"), d("dados"), None))
+
+
+def cifrar_painel(obj) -> str | None:
+    """Cifra para o painel: AES-GCM com chave aleatória, embrulhada com a chave pública RSA-OAEP do painel.
+    Só o painel (depois do login) tem a chave privada. Sem o arquivo da chave pública, não grava nada."""
+    arq = Path(__file__).resolve().parent.parent / "chave-publica-painel.txt"
+    if not arq.exists():
+        return None
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import padding
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    pub = serialization.load_der_public_key(base64.b64decode(arq.read_text().strip()))
+    k, iv = os.urandom(32), os.urandom(12)
+    ct = AESGCM(k).encrypt(iv, json.dumps(obj, ensure_ascii=False).encode(), None)
+    wk = pub.encrypt(k, padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
+    b = lambda x: base64.b64encode(x).decode()
+    return json.dumps({"v": 2, "k": b(wk), "iv": b(iv), "dados": b(ct)})
 
 
 # ---------- Carregar / salvar ----------
@@ -152,6 +171,9 @@ def salvar(crm: dict) -> None:
     if SENHA:
         (p / "crm.enc").write_text(cifrar(crm))
         (p / "interessados.enc").write_text(cifrar(_interessados(crm)))
+        painel = cifrar_painel(_interessados(crm))
+        if painel:
+            (p / "interessados-painel.enc").write_text(painel)
     else:
         (p / "crm-simulado.json").write_text(json.dumps(crm, ensure_ascii=False))   # só em testes locais
     enviar_github()
@@ -164,7 +186,7 @@ def enviar_github() -> None:
         return
     url = f"https://x-access-token:{os.environ['GITHUB_TOKEN']}@github.com/{REPO}"
     with tempfile.TemporaryDirectory() as tmp:
-        for nome in ("resumo.json", "crm.enc", "interessados.enc"):
+        for nome in ("resumo.json", "crm.enc", "interessados.enc", "interessados-painel.enc"):
             f = config.PASTA / nome
             if f.exists():
                 Path(tmp, nome).write_bytes(f.read_bytes())
