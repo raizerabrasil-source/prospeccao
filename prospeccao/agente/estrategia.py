@@ -255,9 +255,13 @@ def numeros_empresa() -> dict:
     if t:
         try:
             r = json.loads(t)
-            prosp = {k: r.get(k) for k in ("total_contatos", "enviados", "enviados_hoje", "responderam", "interessados", "reunioes", "descadastros", "taxa_resposta", "por_pais") if k in r}
-            if isinstance(prosp.get("por_pais"), dict):
-                prosp["por_pais"] = dict(sorted(prosp["por_pais"].items(), key=lambda x: -(x[1] if isinstance(x[1], (int, float)) else 0))[:15])
+            m = r.get("metricas") or {}
+            prosp = {"contatos_na_base": r.get("total_contatos"), "atualizado_em": r.get("atualizado_em"),
+                     "geral": m.get("geral"), "por_pais": m.get("por_pais"), "por_segmento": m.get("por_segmento"),
+                     "fila_atual": (r.get("fila") or {}).get("por_pais"), "ritmo": r.get("ritmo"),
+                     "regra": ("Use EXATAMENTE estes números da LIA. 'contatos_na_base' NÃO é e-mails enviados (veja geral.contatados e geral.emails_enviados). "
+                               "Aberturas não são medidas: não estime nem cite aberturas. Respostas, interessados e reuniões da prospecção são só os de 'geral'; "
+                               "um cliente da planilha só veio da prospecção se a origem dele disser isso.")}
         except Exception:
             pass
     fin = relatorios.ler_enc("financeiro-dados", "financeiro.enc")
