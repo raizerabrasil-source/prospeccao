@@ -21,8 +21,8 @@ Troque todos os textos entre [colchetes] pelos dados reais. Vale a partir da pr�
 - Logística: embarque por Santos (SP); compra mínima de 1 contêiner para exportação (detalhes só com o consultor).
 - NÃO afirme: produto orgânico, certificado, certificações sanitárias ou de qualidade, preço, prazo, pedido mínimo, nem que os produtos 'excedem padrões globais'. Se perguntarem, o consultor confirma a documentação na conversa.
 - Site: https://www.raizera.com.br
-- WhatsApp Business (comercial, principal): +55 (22) 97405-8944
-- Consultor comercial: +55 (22) 99273-4729 (e +55 69 99938 9585)
+- WhatsApp Business (comercial, principal): +55 (13) 99633-8875
+- Consultor comercial: +55 (13) 99633-8875
 - E-mail comercial da apresentação: contato@raizera.com.br; Instagram: @raizera.amazon
 
 ## Para quem vendemos
