@@ -6,6 +6,7 @@ O agente roda de hora em hora (todos os dias). Em cada rodada:
   3. mantém a proporção de PROPORCAO_BRASIL (20%) de empresas brasileiras sobre o total já enviado;
   4. nunca escreve para país bloqueado, nem para país restrito sem consentimento registrado.
 """
+import os
 import re
 import smtplib
 from datetime import date, datetime, timedelta
@@ -133,9 +134,12 @@ def executar() -> int:
             responder = {"message_id": c["enviados"][-1]["message_id"]}
         idioma = t.get("idioma_usado") or idioma_do_contato(c)
         bloco, arq_arte = None, None
-        if tipo == "inicial":   # só o 1º e-mail leva a arte; o bloco muda a cada TAMANHO_BLOCO primeiros e-mails
+        if tipo == "inicial":   # o bloco muda a cada TAMANHO_BLOCO primeiros e-mails
             bloco = arte.bloco_de(crm.get("iniciais_enviados", 0))
-            arq_arte = arte.escolher(bloco, idioma)
+            # 1º contato só com texto: imagem em e-mail frio aumenta o bloqueio pelos filtros anti-spam das empresas.
+            # Para voltar a mandar a arte, crie a variável ARTE_PRIMEIRO_EMAIL = sim (e passe-a no workflow de envio).
+            if os.getenv("ARTE_PRIMEIRO_EMAIL", "nao").strip().lower() == "sim":
+                arq_arte = arte.escolher(bloco, idioma)
         try:
             mid = emailer.enviar(emailer.montar(c["email"], t["assunto"], t["corpo"], responder, idioma=idioma, arte=arq_arte))
         except smtplib.SMTPAuthenticationError as e:
