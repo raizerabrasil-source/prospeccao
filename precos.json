@@ -1,0 +1,193 @@
+{
+ "atualizado_em": "2026-12-02T12:44:11+00:00",
+ "cambio": {
+  "usd_gbp": 0.767414,
+  "usd_eur": 0.919351,
+  "usd_brl": 5.566386,
+  "fonte": "open.er-api.com",
+  "data": "2026-12-02"
+ },
+ "itens": [
+  {
+   "id": "arabica",
+   "bolsa_valor": "ICE NY dez/26: 272,70 ¢/lb (30/11); mar/27 fechou a 263,45 (01/12)",
+   "bolsa_usd_kg": 6.012,
+   "indicador_br": "Cepea/Esalq arábica R$ 1.636,34/sc 60 kg (01/12), -1,15%",
+   "indicador_br_valor": 1636.34,
+   "indicador_br_unidade": "R$/saca 60 kg",
+   "pracas": "Cereja descascado 30/11: Guaxupé R$ 1.770; Poços R$ 1.800; Patrocínio (Cerrado) R$ 1.750; Varginha R$ 1.750/sc. Mogiana: sem dado",
+   "fob_usd_kg": 5.76,
+   "fob_faixa": "Cecafé jan–out/26: US$ 345,64/sc (média geral) a US$ 405,80/sc (diferenciados) = US$ 5,76–6,76/kg",
+   "importador_preco_min": null,
+   "importador_preco_max": null,
+   "importador_moeda": null,
+   "importador_mercado": null,
+   "referencia": "Bolsa converte dez/26 (30/11, ¢/lb × 0,022046). FOB é média Cecafé de todos os cafés exportados, não só arábica verde. Sem preço de importador achado.",
+   "fonte": "https://www.noticiasagricolas.com.br/cotacoes/cafe",
+   "fontes": [
+    "https://www.noticiasagricolas.com.br/cotacoes/cafe",
+    "https://www.noticiasagricolas.com.br/cotacoes/",
+    "https://www.comunicaffe.com/coffee-futures-fall-in-first-trading-session-of-december-as-brazilian-specialty-robusta-commands-700-per-kilo/",
+    "https://www.portaldoagronegocio.com.br/agricultura/cafe/noticias/exportacoes-de-cafe-do-brasil-batem-recorde-em-outubro-de-2026-com-5-3-milhoes-de-sacas-e-receita-de-us-1-78-bilhao"
+   ],
+   "data_fonte": "2026-12-01"
+  },
+  {
+   "id": "robusta",
+   "bolsa_valor": "ICE Londres jan/27: US$ 2.927/t (01/12), queda de cerca de 1,8%",
+   "bolsa_usd_kg": 2.927,
+   "indicador_br": "Cepea/Esalq robusta/conilon R$ 874,27/sc 60 kg (01/12), -0,19%",
+   "indicador_br_valor": 874.27,
+   "indicador_br_unidade": "R$/saca 60 kg",
+   "pracas": "Rondônia (Cacoal, Rolim de Moura) R$ 825/sc robusta e R$ 815 conilon (~29/11). Amazonas: sem cotação recente",
+   "fob_usd_kg": null,
+   "fob_faixa": "Sem FOB de conilon. Leilão de robustas finos (29/11): média US$ 228,65/kg, nicho",
+   "importador_preco_min": null,
+   "importador_preco_max": null,
+   "importador_moeda": null,
+   "importador_mercado": null,
+   "referencia": "A bolsa está perto do piso de 3 anos. Rondônia segue o indicador do ES com desconto de cerca de R$ 50/sc. O último dado do Amazonas (R$ 1.010, 25/08) está velho demais.",
+   "fonte": "https://www.conexaoitajuba.com.br/noticia/acucar-cristal-sobe-e-cafe-e-milho-fecham-em-queda-no-mercado-mx5e2yls",
+   "fontes": [
+    "https://www.conexaoitajuba.com.br/noticia/acucar-cristal-sobe-e-cafe-e-milho-fecham-em-queda-no-mercado-mx5e2yls",
+    "https://www.comunicaffe.com/coffee-futures-fall-in-first-trading-session-of-december-as-brazilian-specialty-robusta-commands-700-per-kilo/",
+    "https://cotacaodocafe.com/",
+    "https://cotacaodocafe.com/cotacao/cafe-robusta-rolim-de-moura-ro/",
+    "https://www.brecorder.com/news/40450759/robusta-coffee-sets-three-year-low",
+    "https://noticiasdahora.com.br/cidades/outras-noticias/cafe-especial-de-rondonia-e-vendido-por-us-700-o-quilo-em-leilao-internacional/"
+   ],
+   "data_fonte": "2026-12-01"
+  },
+  {
+   "id": "cacau",
+   "bolsa_valor": "ICE NY mar/27 subiu US$ 28/t (+0,54%) em 01/12; nível ≈ US$ 5.200/t (referência)",
+   "bolsa_usd_kg": 5.2,
+   "indicador_br": "Bahia R$ 256,53/@ (15 kg) em 01/12; Ilhéus R$ 239,13/@ (30/11)",
+   "indicador_br_valor": 256.53,
+   "indicador_br_unidade": "R$/arroba 15 kg",
+   "pracas": "Medicilândia (PA) R$ 21,00/kg (01/12); Pará, demais praças R$ 14,92/kg (01/12). Rondônia: sem dado",
+   "fob_usd_kg": null,
+   "fob_faixa": null,
+   "importador_preco_min": null,
+   "importador_preco_max": null,
+   "importador_moeda": null,
+   "importador_mercado": null,
+   "referencia": "Preço NY aproximado: a fonte dá só a variação do dia e um nível de referência, não o fechamento exato. As fontes divergem no Brasil: Bahia R$ 256,53 contra R$ 269,32 em 30/11.",
+   "fonte": "https://precodocacau.com.br/",
+   "fontes": [
+    "https://precodocacau.com.br/",
+    "https://www.agrolink.com.br/cotacoes/frutas/cacau",
+    "https://wisevoter.com/world/2026/12/01/cocoa-futures-rebound-ivory-coast-dryness",
+    "https://cotacaododia.com/cacau/"
+   ],
+   "data_fonte": "2026-12-01"
+  },
+  {
+   "id": "castanha",
+   "bolsa_valor": null,
+   "bolsa_usd_kg": null,
+   "indicador_br": "PGPM-Bio/Conab 2026: preço mínimo da castanha com casca R$ 3,67/kg (Norte e MT); 2027: +94,82%",
+   "indicador_br_valor": 3.67,
+   "indicador_br_unidade": "R$/kg",
+   "pracas": "Conab (via D&A, nov/26): in natura nas praças R$ 5–20/kg; beneficiada R$ 25–35/kg",
+   "fob_usd_kg": 14.3,
+   "fob_faixa": "Acre jan–fev/26: sem casca US$ 14,30/kg; com casca US$ 2,91/kg (dado defasado)",
+   "importador_preco_min": 8.19,
+   "importador_preco_max": 17.75,
+   "importador_moeda": "USD",
+   "importador_mercado": "Reino Unido, atacado 2026 (página de out/26)",
+   "referencia": "Preço mínimo não é preço de mercado. O FOB é de jan–fev/26, com mais de 60 dias. Uma fonte da Conab traz R$ 7,58/kg com casca, outra R$ 3,67; usei R$ 3,67 para Norte/MT.",
+   "fonte": "https://www.canalrural.com.br/politica/mapa-atualiza-precos-minimos-do-sociobio-mais-para-a-safra-2027/",
+   "fontes": [
+    "https://www.canalrural.com.br/politica/mapa-atualiza-precos-minimos-do-sociobio-mais-para-a-safra-2027/",
+    "https://www.deanaturals.com.br/blog/posts/preco-castanha-do-para-safra-2026-27-57884d56eb2e/",
+    "https://datamarnews.com/noticias/brazil-nut-exports-surge-to-6-5-million-in-two-months/",
+    "https://www.selinawamucii.com/insights/prices/united-kingdom/brazil-nuts/",
+    "https://www.gov.br/conab/pt-br/assuntos/noticias/precos-minimos-de-extrativos-sao-atualizados-para-a-safra-2026"
+   ],
+   "data_fonte": "2026-11-04"
+  },
+  {
+   "id": "acai",
+   "bolsa_valor": null,
+   "bolsa_usd_kg": null,
+   "indicador_br": "Conab/PGPM-Bio: preço mínimo do açaí R$ 2,28/kg (2026); mantido em 2027",
+   "indicador_br_valor": 2.28,
+   "indicador_br_unidade": "R$/kg",
+   "pracas": "Belém, Dieese (out/26, divulgado 12/11): polpa média R$ 26,87/L; grossa R$ 43,14/L",
+   "fob_usd_kg": null,
+   "fob_faixa": "Polpa: cerca de US$ 2,20/kg (blog, 2026). Pó: sem fonte",
+   "importador_preco_min": null,
+   "importador_preco_max": null,
+   "importador_moeda": null,
+   "importador_mercado": null,
+   "referencia": "O preço mínimo é piso de política, e a polpa de Belém é varejo por litro. O FOB de polpa vem de um blog, não de estatística oficial, e não vale para o pó.",
+   "fonte": "https://www.oliberal.com/economia/preco-do-acai-volta-a-subir-em-belem-apos-cinco-meses-de-queda-1.1193411",
+   "fontes": [
+    "https://www.oliberal.com/economia/preco-do-acai-volta-a-subir-em-belem-apos-cinco-meses-de-queda-1.1193411",
+    "https://oaltoacre.com/governo-define-precos-minimos-da-safra-extrativista-de-2026-acai-castanha-e-borracha-tem-valores-atualizados/",
+    "https://www.canalrural.com.br/politica/mapa-atualiza-precos-minimos-do-sociobio-mais-para-a-safra-2027/",
+    "https://agronegocioweb.com.br/cacau-cupuacu-amazonia-extrativismo/"
+   ],
+   "data_fonte": "2026-11-12"
+  },
+  {
+   "id": "guarana",
+   "bolsa_valor": null,
+   "bolsa_usd_kg": null,
+   "indicador_br": "Conab, guaraná tipo 1 na Bahia: R$ 34,35/kg em out/2025 (desatualizado)",
+   "indicador_br_valor": 34.35,
+   "indicador_br_unidade": "R$/kg",
+   "pracas": null,
+   "fob_usd_kg": null,
+   "fob_faixa": null,
+   "importador_preco_min": null,
+   "importador_preco_max": null,
+   "importador_moeda": null,
+   "importador_mercado": null,
+   "referencia": "Não achei dado Conab dos últimos 60 dias, então o R$ 34,35 é de out/25. Sem cotação recente para Maués, FOB ou importador.",
+   "fonte": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/analises-do-mercado-agropecuario-e-extrativista/analises-de-mercado/analise-mensal/copy11_of_alho/guarana-analise-mensal-2025-3/guarana-analise-mensal-outubro-2025.pdf",
+   "fontes": [
+    "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/analises-do-mercado-agropecuario-e-extrativista/analises-de-mercado/analise-mensal/copy11_of_alho/guarana-analise-mensal-2025-3/guarana-analise-mensal-outubro-2025.pdf"
+   ],
+   "data_fonte": "2025-10-01"
+  },
+  {
+   "id": "oleos",
+   "bolsa_valor": null,
+   "bolsa_usd_kg": null,
+   "indicador_br": "Conab/Sociobio: andiroba com reajuste de 24,13% no preço mínimo de 2027; R$/L não divulgado",
+   "indicador_br_valor": null,
+   "indicador_br_unidade": null,
+   "pracas": null,
+   "fob_usd_kg": null,
+   "fob_faixa": null,
+   "importador_preco_min": 46.0,
+   "importador_preco_max": 63.33,
+   "importador_moeda": "EUR",
+   "importador_mercado": "UE, óleo de andiroba B2B (hub Rotterdam), €/kg calculado: € 57/L (0,9 kg), € 828/20 L (18 kg)",
+   "referencia": "Sem preço de produtor nem FOB para andiroba ou copaíba. O €/kg da UE é preço de loja B2B sem data, convertido por mim de litro para kg; o 1 L aparece esgotado.",
+   "fonte": "https://primegreentrade.com/pages/andiroba-oil",
+   "fontes": [
+    "https://primegreentrade.com/pages/andiroba-oil",
+    "https://newsrondonia.com.br/agro/2026/11/04/sociobio-mais-atualiza-precos-minimos-de-17-produtos-para-2027"
+   ],
+   "data_fonte": "2026-12-02"
+  }
+ ],
+ "resumo": "Os cafés seguem em queda: o arábica Cepea fechou a R$ 1.636,34/sc em 01/12, e o robusta ICE (jan/27) ficou em US$ 2.927/t, perto do piso de 3 anos. O cacau reagiu em 01/12 após mínima de uma semana, mas os estoques da ICE seguem em máxima de 2,5 anos. Para os produtos da sociobiodiversidade há poucos preços de mercado recentes, só pisos da Conab e referências defasadas.",
+ "historico": [
+  {
+   "data": "2026-12-02",
+   "fob": {
+    "arabica": 5.76,
+    "robusta": null,
+    "cacau": null,
+    "castanha": 14.3,
+    "acai": null,
+    "guarana": null,
+    "oleos": null
+   }
+  }
+ ]
+}
