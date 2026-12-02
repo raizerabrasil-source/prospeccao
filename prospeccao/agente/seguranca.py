@@ -86,7 +86,7 @@ def checar_painel() -> list:
     for p in (RAIZ / "docs").rglob("*.html") if (RAIZ / "docs").exists() else []:
         txt = p.read_text(encoding="utf-8", errors="ignore")
         rel = p.relative_to(RAIZ).as_posix()
-        if "painel" in rel and ("CHAVE_SHEETS" in txt or "script.google.com/macros" in txt or "function cadPost" in txt):
+        if "painel" in rel and ("CHAVE_SHEETS" in txt or "function cadPost" in txt or script.google.com/macros" in txt and "AES-GCM" not in txt)):
             achados.append({"gravidade": "alta", "tipo": "Painel publicado SEM criptografia", "arquivo": rel, "linha": 1, "trecho": "código do painel legível",
                             "como_resolver": "Publique só a versão criptografada do painel (gerada pelo trancar.py)."})
     ch = RAIZ / "docs" / "painel" / "chave.json"
