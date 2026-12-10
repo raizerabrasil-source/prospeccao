@@ -16,26 +16,39 @@ a{color:#A3301F}
 .in{max-width:920px;margin:auto;padding:22px}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .top img{height:68px;width:auto;background:#fff;border-radius:14px;padding:8px 16px;display:block}
-@media(max-width:640px){.top img{height:54px}}
 .wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:99px}
 .hero{background:#24401F;color:#FBF7EF;padding:8px 0 46px}
 .hero h1{font-family:Georgia,serif;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 10px;line-height:1.15}
 .hero p{margin:0;color:#DCE3CF;font-size:1.08rem;line-height:1.5;max-width:640px}
-.card{background:#fff;border:1px solid #E7DFCD;border-radius:18px;padding:26px;margin:-26px auto 22px;position:relative}
-.card+.card{margin-top:0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.steps span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 12px;font-size:.85rem;color:#F3E6BE}
+.card{background:#fff;border:1px solid #E7DFCD;border-radius:18px;padding:26px;margin:0 auto 18px;position:relative}
+.card.first{margin-top:-26px}
 h2{font-family:Georgia,serif;color:#24401F;font-size:1.35rem;margin:0 0 4px}
-.sub{color:#4A5441;font-size:.95rem;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.full{grid-column:1/-1}
+.sub{color:#4A5441;font-size:.95rem;margin:0 0 16px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.full{grid-column:1/-1}
 label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600;color:#24401F}
 input,select,textarea{font:inherit;font-weight:400;font-size:1rem;padding:11px 12px;border:1px solid #CFC6B2;border-radius:10px;background:#fff;color:#1E2A1A;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid #E8B923;border-color:#E8B923}
+.hint{font-weight:400;font-size:.8rem;color:#5B6352}
+.chk{flex-direction:row;align-items:center;gap:10px;font-weight:600;background:#F1EADB;border-radius:12px;padding:12px 14px;cursor:pointer}
+.chk input{width:auto}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th{background:#24401F;color:#fff;text-align:left;padding:10px 12px;font-size:.82rem;font-weight:600}
 td{padding:9px 12px;border-bottom:1px solid #EFE8D8;vertical-align:middle}
 tr:nth-child(even) td{background:#FBF7EF}
 td input{width:110px;padding:8px 10px}
 .un{color:#5B6352;font-size:.85rem}
+.peso{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;background:#24401F;color:#FBF7EF;border-radius:12px;padding:14px 18px;margin-top:14px}
+.peso b{color:#E8B923;font-size:1.2rem}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #E7DFCD;border-radius:14px;padding:14px;cursor:pointer;font-weight:400;flex-direction:row;color:#1E2A1A}
+.opt input{width:auto;margin-top:4px}
+.opt b{display:block;color:#24401F;margin-bottom:2px}
+.opt span{font-size:.86rem;color:#4A5441;line-height:1.4}
+.opt.sug{border-color:#E8B923;background:#FFF9E6}
+.tag{display:inline-block;background:#E8B923;color:#1E2A1A;font-size:.7rem;font-weight:700;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .cons{display:flex;gap:10px;align-items:flex-start;font-weight:400;flex-direction:row;color:#4A5441;font-size:.9rem}
 .cons input{width:auto;margin-top:3px}
 button{width:100%;margin-top:16px;background:#A3301F;color:#fff;border:0;border-radius:99px;padding:16px;font:700 1.02rem "Segoe UI",system-ui,sans-serif;letter-spacing:.3px;cursor:pointer}
@@ -45,9 +58,10 @@ button:disabled{opacity:.6}
 .er{background:#FBE7E3;color:#8A1F12;border-radius:12px;padding:14px 16px;font-weight:600;margin-top:14px}
 .hp{position:absolute;left:-5000px}
 .tw{overflow-x:auto}
+[hidden]{display:none!important}
 footer{background:#182C15;color:#DCE3CF;font-size:.86rem;line-height:1.6}
 footer a{color:#FBF7EF}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:18px}}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.c2,.c3,.c4{grid-column:1/-1}.opts{grid-template-columns:1fr}.card{padding:18px}.top img{height:54px}}
 </style>
 </head>
 <body>
@@ -57,39 +71,85 @@ footer a{color:#FBF7EF}
 </div></header>
 <section class="hero"><div class="in">
 <h1>Ficha de cadastro e pedido</h1>
-<p>Preencha seus dados e as quantidades que deseja. Sua ficha chega direto à nossa equipe, que envia o orçamento final com o frete.</p>
+<p>Preencha seus dados, o pedido e onde quer receber. Sua ficha chega direto à nossa equipe, que envia o orçamento final com o frete.</p>
+<div class="steps"><span>1 · Empresa</span><span>2 · Endereço</span><span>3 · Pedido</span><span>4 · Entrega e frete</span></div>
 </div></section>
 
-<form id="f" class="in" style="padding-top:0">
+<form id="f" class="in" style="padding-top:0" novalidate>
 <input class="hp" name="site_url" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-<div class="card">
+<div class="card first">
 <h2>1. Dados da empresa</h2>
 <p class="sub">Campos com * são obrigatórios.</p>
 <div class="grid">
-<label class="full">Razão social *<input name="empresa" required></label>
-<label>CNPJ *<input name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" required></label>
-<label>Inscrição estadual<input name="ie"></label>
-<label>Nome do responsável *<input name="nome" required></label>
-<label>Cargo<input name="cargo"></label>
-<label>E-mail *<input name="email" type="email" required></label>
-<label>WhatsApp *<input name="telefone" type="tel" placeholder="(00) 00000-0000" required></label>
-<label>Cidade *<input name="cidade" required></label>
-<label>Estado (UF) *<input name="uf" maxlength="2" placeholder="SP" required></label>
-<label class="full">Endereço de entrega (rua, número, bairro, CEP)<input name="endereco"></label>
-<label>Tipo de empresa *<select name="tipo" required><option value="">Selecione</option><option>Indústria</option><option>Distribuidor</option><option>Loja / empório</option><option>Cafeteria / torrefação</option><option>Restaurante</option><option>Cosméticos</option><option>Exportação</option><option>Outro</option></select></label>
-<label>Forma de pagamento<select name="pagamento"><option>PIX à vista</option><option>Boleto à vista</option></select></label>
+<label class="full">Razão social *<input name="empresa" required autocomplete="organization"></label>
+<label class="c3">CNPJ *<input name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" required></label>
+<label class="c3">Inscrição estadual<input name="ie" placeholder="ou ISENTO"></label>
+<label class="c3">Nome do responsável *<input name="nome" required autocomplete="name"></label>
+<label class="c3">Cargo<input name="cargo"></label>
+<label class="c3">E-mail *<input name="email" type="email" required autocomplete="email"></label>
+<label class="c3">WhatsApp *<input name="telefone" type="tel" placeholder="(00) 00000-0000" required autocomplete="tel"></label>
+<label class="c3">Tipo de empresa *<select name="tipo" required><option value="">Selecione</option><option>Indústria</option><option>Distribuidor</option><option>Loja / empório</option><option>Cafeteria / torrefação</option><option>Restaurante</option><option>Cosméticos</option><option>Exportação</option><option>Outro</option></select></label>
+<label class="c3">Forma de pagamento<select name="pagamento"><option>PIX à vista</option><option>Boleto à vista</option></select></label>
 </div>
 </div>
 
 <div class="card">
-<h2>2. Seu pedido</h2>
-<p class="sub">Informe a quantidade só dos produtos que deseja. Preços conforme a tabela vigente; frete à parte.</p>
+<h2>2. Endereço da empresa (do CNPJ)</h2>
+<p class="sub">Digite o CEP e o endereço se preenche sozinho.</p>
+<div class="grid" data-end="f">
+<label class="c2">CEP *<input name="f_cep" inputmode="numeric" placeholder="00000-000" required data-cep="f"></label>
+<label class="c4">Rua / avenida *<input name="f_rua" required></label>
+<label class="c2">Número *<input name="f_num" required></label>
+<label class="c4">Complemento<input name="f_comp" placeholder="sala, galpão, bloco…"></label>
+<label class="c2">Bairro *<input name="f_bairro" required></label>
+<label class="c3">Cidade *<input name="f_cidade" required></label>
+<label class="c1" style="grid-column:span 1">UF *<input name="f_uf" maxlength="2" placeholder="SP" required></label>
+</div>
+<label class="chk" style="margin-top:16px"><input type="checkbox" id="outro"> Entregar em outro endereço (depósito, loja, fábrica…)</label>
+<div id="ent" hidden style="margin-top:16px">
+<div class="grid">
+<label class="c2">CEP de entrega *<input name="e_cep" inputmode="numeric" placeholder="00000-000" data-cep="e" data-req></label>
+<label class="c4">Rua / avenida *<input name="e_rua" data-req></label>
+<label class="c2">Número *<input name="e_num" data-req></label>
+<label class="c4">Complemento<input name="e_comp"></label>
+<label class="c2">Bairro *<input name="e_bairro" data-req></label>
+<label class="c3">Cidade *<input name="e_cidade" data-req></label>
+<label style="grid-column:span 1">UF *<input name="e_uf" maxlength="2" data-req></label>
+<label class="c3">Quem recebe<input name="e_contato" placeholder="nome e telefone"></label>
+<label class="c3">CNPJ do local de entrega<input name="e_cnpj" placeholder="se for outra empresa ou filial"></label>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>3. Seu pedido</h2>
+<p class="sub">Informe a quantidade só dos produtos que deseja. Preços conforme a tabela vigente.</p>
 <div class="tw"><table>
 <thead><tr><th>Produto</th><th>Venda mínima</th><th>Quantidade</th></tr></thead>
 <tbody id="itens"></tbody>
 </table></div>
-<label class="full" style="margin-top:16px">Observações (prazo, embalagem, amostras)<textarea name="mensagem" rows="3"></textarea></label>
+<div class="peso"><span>Peso estimado do pedido: <b id="kg">0 kg</b></span><span id="sugtxt">Informe as quantidades para ver a melhor forma de envio.</span></div>
+</div>
+
+<div class="card">
+<h2>4. Entrega e frete</h2>
+<p class="sub">O frete não está incluso no preço. Escolha como prefere receber e nós cotamos para o seu CEP.</p>
+<div class="opts" id="opts">
+<label class="opt" data-m="indicar"><input type="radio" name="modal" value="Raizêra indica a melhor opção" checked><div><b>Raizêra indica a melhor opção</b><span>Cotamos transportadora, Correios e aéreo e enviamos o menor custo para o seu prazo.</span></div></label>
+<label class="opt" data-m="correios"><input type="radio" name="modal" value="Correios / expresso"><div><b>Correios / expresso</b><span>Pedidos pequenos, até cerca de 30 kg por volume. Entrega em todo o Brasil.</span></div></label>
+<label class="opt" data-m="rodo"><input type="radio" name="modal" value="Rodoviário fracionado (transportadora)"><div><b>Rodoviário – transportadora</b><span>Melhor custo para pedidos a partir de 30 kg. Carga fracionada, dividida com outros clientes.</span></div></label>
+<label class="opt" data-m="fechada"><input type="radio" name="modal" value="Rodoviário carga fechada"><div><b>Rodoviário – carga fechada</b><span>Para grandes volumes, acima de 1 tonelada: caminhão dedicado ao seu pedido.</span></div></label>
+<label class="opt" data-m="aereo"><input type="radio" name="modal" value="Aéreo (urgente)"><div><b>Aéreo – urgente</b><span>Mais rápido e mais caro. Indicado para pedidos pequenos com prazo curto.</span></div></label>
+<label class="opt" data-m="fob"><input type="radio" name="modal" value="FOB – coleta pela minha transportadora"><div><b>Minha transportadora coleta (FOB)</b><span>Você contrata o frete e sua transportadora retira o pedido conosco.</span></div></label>
+</div>
+<div class="grid" style="margin-top:16px">
+<label class="c2">Receber até<input name="prazo" type="date"></label>
+<label class="c2">Precisa agendar a entrega?<select name="agenda"><option>Não</option><option>Sim</option></select></label>
+<label class="c2">Horário de recebimento<input name="horario" placeholder="ex.: 8h às 17h"></label>
+<label class="c3" id="fobbox" hidden>Transportadora que vai coletar<input name="transp" placeholder="nome e telefone"></label>
+<label class="full">Observações (embalagem, acesso de caminhão, amostras)<textarea name="mensagem" rows="3"></textarea></label>
+</div>
 </div>
 
 <div class="card">
@@ -106,24 +166,25 @@ José de Alencar, 3400, sala 05, Olaria, Porto Velho – RO · HUB São Paulo<br
 </div></footer>
 
 <script>
+/* Produto, venda mínima, unidade, kg por unidade (para o peso estimado) */
 var PRODUTOS = [
-  ["Castanha-do-pará Large", "caixa 20 kg", "kg"],
-  ["Castanha-do-pará Média", "caixa 20 kg", "kg"],
-  ["Açaí em pó", "caixa 20 kg", "kg"],
-  ["Cacau em pó natural – padrão", "saco 25 kg", "kg"],
-  ["Cacau em pó natural – premium", "saco 25 kg", "kg"],
-  ["Óleo de maracujá", "18 L", "L"],
-  ["Óleo de andiroba", "18 kg", "kg"],
-  ["Óleo de castanha-do-brasil", "18 kg", "kg"],
-  ["Manteiga de cupuaçu", "15 kg", "kg"],
-  ["Manteiga de tucumã", "15 kg", "kg"],
-  ["Esfoliante de tucumã", "5 kg", "kg"],
-  ["Café arábica tradicional", "600 kg (10 sacas)", "sacas 60 kg"],
-  ["Café robusta amazônico Gourmet", "600 kg (10 sacas)", "sacas 60 kg"],
-  ["Guaraná torrado em grãos", "250 kg", "kg"],
-  ["Amêndoas de cacau desidratadas Silvestre", "500 kg", "kg"]
+  ["Castanha-do-pará Large", "caixa 20 kg", "kg", 1],
+  ["Castanha-do-pará Média", "caixa 20 kg", "kg", 1],
+  ["Açaí em pó", "caixa 20 kg", "kg", 1],
+  ["Cacau em pó natural – padrão", "saco 25 kg", "kg", 1],
+  ["Cacau em pó natural – premium", "saco 25 kg", "kg", 1],
+  ["Óleo de maracujá", "18 L", "L", 0.92],
+  ["Óleo de andiroba", "18 kg", "kg", 1],
+  ["Óleo de castanha-do-brasil", "18 kg", "kg", 1],
+  ["Manteiga de cupuaçu", "15 kg", "kg", 1],
+  ["Manteiga de tucumã", "15 kg", "kg", 1],
+  ["Esfoliante de tucumã", "5 kg", "kg", 1],
+  ["Café arábica tradicional", "10 sacas (600 kg)", "sacas 60 kg", 60],
+  ["Café robusta amazônico Gourmet", "10 sacas (600 kg)", "sacas 60 kg", 60],
+  ["Guaraná torrado em grãos", "250 kg", "kg", 1],
+  ["Amêndoas de cacau desidratadas Silvestre", "500 kg", "kg", 1]
 ];
-var tb = document.getElementById("itens");
+var f = document.getElementById("f"), tb = document.getElementById("itens");
 PRODUTOS.forEach(function (p, i) {
   var tr = document.createElement("tr");
   tr.innerHTML = '<td><b></b></td><td class="un"></td><td><input type="number" min="0" step="1" inputmode="numeric" data-i="' + i + '"> <span class="un"></span></td>';
@@ -132,39 +193,91 @@ PRODUTOS.forEach(function (p, i) {
   tr.querySelector("span").textContent = p[2];
   tb.appendChild(tr);
 });
-document.getElementById("f").addEventListener("submit", function (ev) {
+
+/* CEP: preenche o endereço sozinho (ViaCEP) */
+document.querySelectorAll("[data-cep]").forEach(function (inp) {
+  inp.addEventListener("input", function () {
+    var c = inp.value.replace(/\D/g, ""), k = inp.dataset.cep;
+    if (c.length === 8) inp.value = c.slice(0, 5) + "-" + c.slice(5);
+    if (c.length !== 8) return;
+    fetch("https://viacep.com.br/ws/" + c + "/json/").then(function (x) { return x.json(); }).then(function (j) {
+      if (j.erro) return;
+      var put = function (n, v) { if (v && f.elements[k + "_" + n] && !f.elements[k + "_" + n].value) f.elements[k + "_" + n].value = v; };
+      put("rua", j.logradouro); put("bairro", j.bairro); put("cidade", j.localidade); put("uf", j.uf);
+      f.elements[k + "_num"].focus();
+    }).catch(function () {});
+  });
+});
+
+/* Outro endereço de entrega */
+var outro = document.getElementById("outro"), ent = document.getElementById("ent");
+outro.addEventListener("change", function () {
+  ent.hidden = !outro.checked;
+  ent.querySelectorAll("[data-req]").forEach(function (x) { x.required = outro.checked; });
+});
+
+/* Peso estimado e sugestão de frete */
+var opts = document.querySelectorAll(".opt");
+function pesoTotal() {
+  var kg = 0;
+  tb.querySelectorAll("input").forEach(function (inp) { var q = Number(inp.value); if (q > 0) kg += q * PRODUTOS[inp.dataset.i][3]; });
+  return Math.round(kg * 10) / 10;
+}
+function sugere() {
+  var kg = pesoTotal(), m = "", txt = "";
+  if (kg <= 0) { txt = "Informe as quantidades para ver a melhor forma de envio."; }
+  else if (kg <= 30) { m = "correios"; txt = "Sugestão: Correios / expresso."; }
+  else if (kg <= 1000) { m = "rodo"; txt = "Sugestão: rodoviário por transportadora."; }
+  else { m = "fechada"; txt = "Sugestão: rodoviário em carga fechada."; }
+  document.getElementById("kg").textContent = kg.toLocaleString("pt-BR") + " kg";
+  document.getElementById("sugtxt").textContent = txt;
+  opts.forEach(function (o) {
+    o.classList.toggle("sug", o.dataset.m === m);
+    var t = o.querySelector(".tag"); if (t) t.remove();
+    if (o.dataset.m === m) { var s = document.createElement("span"); s.className = "tag"; s.textContent = "SUGERIDO"; o.querySelector("b").appendChild(s); }
+  });
+}
+tb.addEventListener("input", sugere);
+f.querySelectorAll('input[name="modal"]').forEach(function (x) {
+  x.addEventListener("change", function () { document.getElementById("fobbox").hidden = !(f.elements.modal.value.indexOf("FOB") === 0); });
+});
+
+/* Envio para o sistema Raizêra (planilha Cadastros) */
+f.addEventListener("submit", function (ev) {
   ev.preventDefault();
-  var f = ev.target, b = f.querySelector("button"), r = document.getElementById("r");
+  var b = f.querySelector("button"), r = document.getElementById("r");
+  if (!f.checkValidity()) { f.reportValidity(); return; }
   var g = function (n) { return (f.elements[n] && f.elements[n].value || "").trim(); };
   var itens = [];
   tb.querySelectorAll("input").forEach(function (inp) {
     var q = Number(inp.value);
-    if (q > 0) { var p = PRODUTOS[inp.dataset.i]; itens.push(p[0] + ": " + q + " " + p[2]); }
+    if (q > 0) { var p = PRODUTOS[inp.dataset.i]; itens.push(p[0] + " " + q + " " + p[2]); }
   });
+  var end = function (k) { return g(k + "_rua") + ", " + g(k + "_num") + (g(k + "_comp") ? " " + g(k + "_comp") : "") + " – " + g(k + "_bairro") + ", " + g(k + "_cidade") + "/" + g(k + "_uf").toUpperCase() + " – CEP " + g(k + "_cep"); };
+  var entrega = outro.checked ? end("e") + (g("e_contato") ? " · recebe: " + g("e_contato") : "") + (g("e_cnpj") ? " · CNPJ " + g("e_cnpj") : "") : "o mesmo do CNPJ";
   var linhas = [
-    "FICHA DE CADASTRO E PEDIDO",
-    "CNPJ: " + g("cnpj") + (g("ie") ? " · IE: " + g("ie") : ""),
-    "Responsável: " + g("nome") + (g("cargo") ? " (" + g("cargo") + ")" : ""),
-    "Entrega: " + (g("endereco") || "—") + " · " + g("cidade") + "/" + g("uf").toUpperCase(),
-    "Pagamento: " + g("pagamento"),
-    "PEDIDO: " + (itens.length ? itens.join("; ") : "sem itens (só cadastro)"),
-    "Obs.: " + (g("mensagem") || "—")
+    "PEDIDO: " + (itens.length ? itens.join("; ") : "só cadastro") + " · peso ~" + pesoTotal() + " kg",
+    "CNPJ " + g("cnpj") + (g("ie") ? " · IE " + g("ie") : "") + " · " + g("nome") + (g("cargo") ? " (" + g("cargo") + ")" : ""),
+    "FATURAMENTO: " + end("f"),
+    "ENTREGA: " + entrega,
+    "FRETE: " + g("modal") + (g("transp") ? " (" + g("transp") + ")" : "") + (g("prazo") ? " · até " + g("prazo").split("-").reverse().join("/") : "") + " · agendar: " + g("agenda") + (g("horario") ? " · " + g("horario") : ""),
+    "PAGTO: " + g("pagamento") + (g("mensagem") ? " · OBS: " + g("mensagem") : "")
   ];
   var d = {
     acao: "lp_lead", pagina: "Ficha de cadastro e pedido", idioma: "pt", site_url: g("site_url"),
     nome: g("nome"), empresa: g("empresa"), email: g("email"), telefone: g("telefone"),
-    cidade: g("cidade") + "/" + g("uf").toUpperCase(), pais: "Brasil", tipo: g("tipo"),
-    produtos: itens.map(function (x) { return x.split(":")[0]; }).join(", "),
-    volume: itens.length ? itens.length + " item(ns)" : "",
-    mensagem: linhas.join("\n")
+    cidade: g("f_cidade") + "/" + g("f_uf").toUpperCase(), pais: "Brasil", tipo: g("tipo"),
+    produtos: itens.map(function (x) { return x.replace(/ [\d.]+ .*$/, ""); }).join(", "),
+    volume: pesoTotal() ? "~" + pesoTotal() + " kg" : "",
+    mensagem: linhas.join("\n").slice(0, 1000)
   };
-  b.disabled = true; r.className = ""; r.textContent = "";
+  b.disabled = true; r.className = ""; r.textContent = "Enviando…";
   fetch("https://script.google.com/macros/s/AKfycby2ZLDoV52M-u5zBCLrvotDGqIb3IMLMIcHMXBlG5N189S9as06iJyCjLnfOtmXk1ux/exec", { method: "POST", body: JSON.stringify(d) })
     .then(function (x) { return x.json(); })
     .then(function (j) {
       if (!j.ok) throw new Error(j.erro || "erro");
-      f.reset(); r.className = "ok";
-      r.textContent = "Recebido! Sua ficha chegou à equipe Raizêra. Em breve enviamos o orçamento com o frete.";
+      f.reset(); ent.hidden = true; sugere(); r.className = "ok";
+      r.textContent = "Recebido! Sua ficha chegou à equipe Raizêra. Em breve enviamos o orçamento com o frete para o seu CEP.";
     })
     .catch(function () {
       r.className = "er";
