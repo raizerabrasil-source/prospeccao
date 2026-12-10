@@ -40,6 +40,16 @@ td{padding:9px 12px;border-bottom:1px solid #EFE8D8;vertical-align:middle}
 tr:nth-child(even) td{background:#FBF7EF}
 td input{width:110px;padding:8px 10px}
 .un{color:#5B6352;font-size:.85rem}
+.tabs{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+.tab{width:auto;margin:0;background:#F1EADB;color:#24401F;border:1.5px solid #E7DFCD;border-radius:99px;padding:10px 18px;font-size:.92rem}
+.tab.on{background:#24401F;color:#fff;border-color:#24401F}
+.tab:hover{background:#24401F;color:#fff}
+.btn2{width:auto;margin:0;background:#24401F;padding:13px 22px;font-size:.95rem}
+.btn2:hover{background:#182C15}
+.fr{display:flex;gap:12px;align-items:center;border:1.5px solid #E7DFCD;border-radius:12px;padding:10px 14px;margin-top:8px;font-weight:400;flex-direction:row;cursor:pointer;color:#1E2A1A}
+.fr input{width:auto}
+.fr b{color:#A3301F;margin-left:auto;white-space:nowrap}
+td.err input{border-color:#A3301F;background:#FBE7E3}
 .peso{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;background:#24401F;color:#FBF7EF;border-radius:12px;padding:14px 18px;margin-top:14px}
 .peso b{color:#E8B923;font-size:1.2rem}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -124,17 +134,36 @@ footer a{color:#FBF7EF}
 
 <div class="card">
 <h2>3. Seu pedido</h2>
-<p class="sub">Informe a quantidade só dos produtos que deseja. Preços conforme a tabela vigente.</p>
+<div class="tabs" role="tablist">
+<button type="button" class="tab on" data-t="atacado" role="tab" aria-selected="true">Pedido atacado</button>
+<button type="button" class="tab" data-t="amostra" role="tab" aria-selected="false">Amostras (1 a 2 kg)</button>
+</div>
+<div id="p_atacado">
+<p class="sub">Venda em embalagens fechadas. Digite a quantidade só dos produtos que deseja; a ficha confere o mínimo e as embalagens. Preços conforme a tabela vigente.</p>
 <div class="tw"><table>
-<thead><tr><th>Produto</th><th>Venda mínima</th><th>Quantidade</th></tr></thead>
+<thead><tr><th>Produto</th><th>Pedido mínimo</th><th>De quanto em quanto</th><th>Quantidade</th></tr></thead>
 <tbody id="itens"></tbody>
 </table></div>
-<div class="peso"><span>Peso estimado do pedido: <b id="kg">0 kg</b></span><span id="sugtxt">Informe as quantidades para ver a melhor forma de envio.</span></div>
+</div>
+<div id="p_amostra" hidden>
+<p class="sub">Para conhecer o produto antes do pedido atacado. De 1 a 2 kg por produto, enviados pelos Correios. O valor da amostra e do frete vem no orçamento.</p>
+<div class="tw"><table>
+<thead><tr><th>Produto</th><th>Quantidade da amostra</th></tr></thead>
+<tbody id="amostras"></tbody>
+</table></div>
+</div>
+<div class="peso"><span>Peso estimado: <b id="kg">0 kg</b></span><span id="sugtxt">Informe as quantidades para ver a melhor forma de envio.</span></div>
+<div id="avisos" class="er" hidden></div>
 </div>
 
 <div class="card">
 <h2>4. Entrega e frete</h2>
 <p class="sub">O frete não está incluso no preço. Escolha como prefere receber e nós cotamos para o seu CEP.</p>
+<div class="cot">
+<button type="button" id="calc" class="btn2">Calcular o frete para o meu CEP</button>
+<div id="cotres" class="sub" style="margin:10px 0 0"></div>
+</div>
+<p class="sub" style="margin-top:14px">Ou escolha como prefere receber:</p>
 <div class="opts" id="opts">
 <label class="opt" data-m="indicar"><input type="radio" name="modal" value="Raizêra indica a melhor opção" checked><div><b>Raizêra indica a melhor opção</b><span>Cotamos transportadora, Correios e aéreo e enviamos o menor custo para o seu prazo.</span></div></label>
 <label class="opt" data-m="correios"><input type="radio" name="modal" value="Correios / expresso"><div><b>Correios / expresso</b><span>Pedidos pequenos, até cerca de 30 kg por volume. Entrega em todo o Brasil.</span></div></label>
@@ -166,33 +195,110 @@ José de Alencar, 3400, sala 05, Olaria, Porto Velho – RO · HUB São Paulo<br
 </div></footer>
 
 <script>
-/* Produto, venda mínima, unidade, kg por unidade (para o peso estimado) */
+/* ===== Configuração (mude aqui) =====
+   nome, unidade, kg por unidade, de quanto em quanto (unidades), mínimo (unidades),
+   embalagem p/ frete [kg, comprimento, largura, altura em cm], preço ref. R$/unidade (só para o seguro do frete) */
+var CEP_ORIGEM = "13015-291";
+var URL_SISTEMA = "https://script.google.com/macros/s/AKfycby2ZLDoV52M-u5zBCLrvotDGqIb3IMLMIcHMXBlG5N189S9as06iJyCjLnfOtmXk1ux/exec";
 var PRODUTOS = [
-  ["Castanha-do-pará Large", "caixa 20 kg", "kg", 1],
-  ["Castanha-do-pará Média", "caixa 20 kg", "kg", 1],
-  ["Açaí em pó", "caixa 20 kg", "kg", 1],
-  ["Cacau em pó natural – padrão", "saco 25 kg", "kg", 1],
-  ["Cacau em pó natural – premium", "saco 25 kg", "kg", 1],
-  ["Óleo de maracujá", "18 L", "L", 0.92],
-  ["Óleo de andiroba", "18 kg", "kg", 1],
-  ["Óleo de castanha-do-brasil", "18 kg", "kg", 1],
-  ["Manteiga de cupuaçu", "15 kg", "kg", 1],
-  ["Manteiga de tucumã", "15 kg", "kg", 1],
-  ["Esfoliante de tucumã", "5 kg", "kg", 1],
-  ["Café arábica tradicional", "10 sacas (600 kg)", "sacas 60 kg", 60],
-  ["Café robusta amazônico Gourmet", "10 sacas (600 kg)", "sacas 60 kg", 60],
-  ["Guaraná torrado em grãos", "250 kg", "kg", 1],
-  ["Amêndoas de cacau desidratadas Silvestre", "500 kg", "kg", 1]
+  ["Castanha-do-pará Large", "kg", 1, 20, 100, [20, 40, 30, 30], 127.09],
+  ["Castanha-do-pará Média", "kg", 1, 20, 100, [20, 40, 30, 30], 111.73],
+  ["Açaí em pó", "kg", 1, 20, 100, [20, 40, 30, 30], 145.50],
+  ["Cacau em pó natural – padrão", "kg", 1, 25, 100, [25, 60, 40, 15], 37.96],
+  ["Cacau em pó natural – premium", "kg", 1, 25, 100, [25, 60, 40, 15], 73.32],
+  ["Óleo de maracujá", "L", 0.92, 18, 54, [17, 30, 30, 35], 145.00],
+  ["Óleo de andiroba", "kg", 1, 18, 54, [18, 30, 30, 35], 136.47],
+  ["Óleo de castanha-do-brasil", "kg", 1, 18, 54, [18, 30, 30, 35], 127.94],
+  ["Manteiga de cupuaçu", "kg", 1, 15, 45, [15, 30, 30, 30], 102.35],
+  ["Manteiga de tucumã", "kg", 1, 15, 45, [15, 30, 30, 30], 85.29],
+  ["Esfoliante de tucumã", "kg", 1, 5, 15, [5, 20, 20, 25], 85.29],
+  ["Café arábica tradicional", "sacas 60 kg", 60, 1, 10, [60, 90, 55, 20], 1850.90],
+  ["Café robusta amazônico Gourmet", "sacas 60 kg", 60, 1, 10, [60, 90, 55, 20], 1687.60],
+  ["Guaraná torrado em grãos", "kg", 1, 50, 250, [50, 85, 50, 20], 119.41],
+  ["Amêndoas de cacau desidratadas Silvestre", "kg", 1, 50, 500, [50, 85, 50, 20], 54.59]
 ];
-var f = document.getElementById("f"), tb = document.getElementById("itens");
+var AMOSTRA_CAIXA = [20, 15, 10]; /* cm por amostra */
+
+var f = document.getElementById("f"), tb = document.getElementById("itens"), ta = document.getElementById("amostras");
+var modo = "atacado", freteEscolhido = "";
+var fmt = function (n) { return n.toLocaleString("pt-BR"); };
+var un = function (p, q) { return p[1] === "sacas 60 kg" ? q + (q === 1 ? " saca" : " sacas") + " (" + fmt(q * 60) + " kg)" : fmt(q) + " " + p[1]; };
+
 PRODUTOS.forEach(function (p, i) {
   var tr = document.createElement("tr");
-  tr.innerHTML = '<td><b></b></td><td class="un"></td><td><input type="number" min="0" step="1" inputmode="numeric" data-i="' + i + '"> <span class="un"></span></td>';
+  tr.innerHTML = '<td><b></b></td><td class="un m"></td><td class="un s"></td><td><input type="number" min="0" inputmode="numeric" data-i="' + i + '"> <span class="un"></span></td>';
   tr.querySelector("b").textContent = p[0];
-  tr.children[1].textContent = p[1];
-  tr.querySelector("span").textContent = p[2];
+  tr.querySelector(".m").textContent = un(p, p[4]);
+  tr.querySelector(".s").textContent = p[1] === "sacas 60 kg" ? "1 saca" : fmt(p[3]) + " " + p[1];
+  var inp = tr.querySelector("input"); inp.step = p[3]; inp.placeholder = String(p[4]);
+  tr.querySelector("td:last-child span").textContent = p[1] === "sacas 60 kg" ? "sacas" : p[1];
   tb.appendChild(tr);
+  var ta_tr = document.createElement("tr");
+  ta_tr.innerHTML = '<td><b></b></td><td><select data-i="' + i + '"><option value="0">—</option><option value="1">1 kg</option><option value="2">2 kg</option></select></td>';
+  ta_tr.querySelector("b").textContent = p[0];
+  ta.appendChild(ta_tr);
 });
+
+/* Abas: atacado x amostras */
+document.querySelectorAll(".tab").forEach(function (t) {
+  t.addEventListener("click", function () {
+    modo = t.dataset.t;
+    document.querySelectorAll(".tab").forEach(function (x) { x.classList.toggle("on", x === t); x.setAttribute("aria-selected", x === t); });
+    document.getElementById("p_atacado").hidden = modo !== "atacado";
+    document.getElementById("p_amostra").hidden = modo !== "amostra";
+    if (modo === "amostra") { f.querySelector('input[value="Correios / expresso"]').checked = true; }
+    atualiza();
+  });
+});
+
+/* Itens escolhidos, peso e conferência do mínimo */
+function itens() {
+  var out = [];
+  if (modo === "atacado") {
+    tb.querySelectorAll("input").forEach(function (inp) {
+      var q = Number(inp.value), p = PRODUTOS[inp.dataset.i];
+      if (q > 0) out.push({p: p, q: q, kg: q * p[2]});
+    });
+  } else {
+    ta.querySelectorAll("select").forEach(function (sel) {
+      var q = Number(sel.value), p = PRODUTOS[sel.dataset.i];
+      if (q > 0) out.push({p: p, q: q, kg: q, amostra: true});
+    });
+  }
+  return out;
+}
+function erros() {
+  var e = [];
+  if (modo !== "atacado") return e;
+  tb.querySelectorAll("input").forEach(function (inp) {
+    var q = Number(inp.value), p = PRODUTOS[inp.dataset.i], td = inp.parentNode, msg = "";
+    if (q > 0 && q < p[4]) msg = p[0] + ": o mínimo é " + un(p, p[4]) + ". Para quantidades menores, use a aba Amostras.";
+    else if (q > 0 && q % p[3] !== 0) msg = p[0] + ": a venda é em embalagens fechadas de " + (p[1] === "sacas 60 kg" ? "1 saca" : p[3] + " " + p[1]) + " (ex.: " + p[4] + ", " + (p[4] + p[3]) + ", " + (p[4] + 2 * p[3]) + "…).";
+    td.classList.toggle("err", !!msg);
+    if (msg) e.push(msg);
+  });
+  return e;
+}
+function pesoTotal() { return Math.round(itens().reduce(function (s, x) { return s + x.kg; }, 0) * 10) / 10; }
+var opts = document.querySelectorAll(".opt");
+function atualiza() {
+  var kg = pesoTotal(), m = "", txt = "";
+  if (kg <= 0) txt = "Informe as quantidades para ver a melhor forma de envio.";
+  else if (modo === "amostra" || kg <= 30) { m = "correios"; txt = "Sugestão: Correios / expresso."; }
+  else if (kg <= 1000) { m = "rodo"; txt = "Sugestão: rodoviário por transportadora."; }
+  else { m = "fechada"; txt = "Sugestão: rodoviário em carga fechada."; }
+  document.getElementById("kg").textContent = fmt(kg) + " kg";
+  document.getElementById("sugtxt").textContent = txt;
+  opts.forEach(function (o) {
+    o.classList.toggle("sug", o.dataset.m === m);
+    var t = o.querySelector(".tag"); if (t) t.remove();
+    if (o.dataset.m === m) { var s = document.createElement("span"); s.className = "tag"; s.textContent = "SUGERIDO"; o.querySelector("b").appendChild(s); }
+  });
+  var e = erros(), av = document.getElementById("avisos");
+  av.hidden = !e.length; av.textContent = e.join(" ");
+  freteEscolhido = ""; document.getElementById("cotres").textContent = "";
+}
+tb.addEventListener("input", atualiza); ta.addEventListener("change", atualiza);
 
 /* CEP: preenche o endereço sozinho (ViaCEP) */
 document.querySelectorAll("[data-cep]").forEach(function (inp) {
@@ -215,68 +321,85 @@ outro.addEventListener("change", function () {
   ent.hidden = !outro.checked;
   ent.querySelectorAll("[data-req]").forEach(function (x) { x.required = outro.checked; });
 });
-
-/* Peso estimado e sugestão de frete */
-var opts = document.querySelectorAll(".opt");
-function pesoTotal() {
-  var kg = 0;
-  tb.querySelectorAll("input").forEach(function (inp) { var q = Number(inp.value); if (q > 0) kg += q * PRODUTOS[inp.dataset.i][3]; });
-  return Math.round(kg * 10) / 10;
-}
-function sugere() {
-  var kg = pesoTotal(), m = "", txt = "";
-  if (kg <= 0) { txt = "Informe as quantidades para ver a melhor forma de envio."; }
-  else if (kg <= 30) { m = "correios"; txt = "Sugestão: Correios / expresso."; }
-  else if (kg <= 1000) { m = "rodo"; txt = "Sugestão: rodoviário por transportadora."; }
-  else { m = "fechada"; txt = "Sugestão: rodoviário em carga fechada."; }
-  document.getElementById("kg").textContent = kg.toLocaleString("pt-BR") + " kg";
-  document.getElementById("sugtxt").textContent = txt;
-  opts.forEach(function (o) {
-    o.classList.toggle("sug", o.dataset.m === m);
-    var t = o.querySelector(".tag"); if (t) t.remove();
-    if (o.dataset.m === m) { var s = document.createElement("span"); s.className = "tag"; s.textContent = "SUGERIDO"; o.querySelector("b").appendChild(s); }
-  });
-}
-tb.addEventListener("input", sugere);
 f.querySelectorAll('input[name="modal"]').forEach(function (x) {
   x.addEventListener("change", function () { document.getElementById("fobbox").hidden = !(f.elements.modal.value.indexOf("FOB") === 0); });
+});
+
+/* Cálculo do frete (Melhor Envio + Frenet, pelo sistema Raizêra) */
+function pacotes() {
+  var v = [];
+  itens().forEach(function (x) {
+    var p = x.p;
+    if (x.amostra) { v.push({kg: x.q, c: AMOSTRA_CAIXA[0], l: AMOSTRA_CAIXA[1], a: AMOSTRA_CAIXA[2], valor: Math.round(x.q * p[6] / p[2]), qtd: 1}); return; }
+    var e = p[5], n = Math.max(1, Math.ceil(x.kg / e[0]));
+    v.push({kg: e[0], c: e[1], l: e[2], a: e[3], valor: Math.round(e[0] * p[6] / p[2]), qtd: n});
+  });
+  return v;
+}
+document.getElementById("calc").addEventListener("click", function () {
+  var out = document.getElementById("cotres"), g = function (n) { return (f.elements[n] && f.elements[n].value || "").replace(/\D/g, ""); };
+  var cep = outro.checked ? g("e_cep") : g("f_cep");
+  if (cep.length !== 8) { out.textContent = "Preencha o CEP de entrega (parte 2) para calcular."; return; }
+  if (!pesoTotal()) { out.textContent = "Informe as quantidades do pedido (parte 3) para calcular."; return; }
+  if (erros().length) { out.textContent = "Ajuste as quantidades marcadas em vermelho na parte 3."; return; }
+  out.textContent = "Calculando o frete…";
+  fetch(URL_SISTEMA, {method: "POST", body: JSON.stringify({acao: "frete", origem: CEP_ORIGEM.replace(/\D/g, ""), destino: cep, pacotes: pacotes(), amostra: modo === "amostra"})})
+    .then(function (x) { return x.json(); })
+    .then(function (j) {
+      if (!j.ok || !j.opcoes || !j.opcoes.length) throw new Error("sem opções");
+      out.innerHTML = "";
+      j.opcoes.forEach(function (o, k) {
+        var lb = document.createElement("label"); lb.className = "fr";
+        var r = document.createElement("input"); r.type = "radio"; r.name = "frete_api";
+        var txt = o.servico + " · " + o.prazo + (o.prazo == 1 ? " dia útil" : " dias úteis");
+        r.value = txt + " · R$ " + Number(o.preco).toFixed(2).replace(".", ",");
+        r.addEventListener("change", function () { freteEscolhido = r.value; });
+        var sp = document.createElement("span"); sp.textContent = txt;
+        var b = document.createElement("b"); b.textContent = "R$ " + Number(o.preco).toLocaleString("pt-BR", {minimumFractionDigits: 2});
+        lb.appendChild(r); lb.appendChild(sp); lb.appendChild(b); out.appendChild(lb);
+        if (k === 0) { r.checked = true; freteEscolhido = r.value; }
+      });
+      var n = document.createElement("p"); n.className = "hint"; n.textContent = "Valores estimados, saindo de Campinas-SP. O frete final é confirmado no orçamento.";
+      out.appendChild(n);
+    })
+    .catch(function () {
+      out.textContent = "O cálculo automático ainda está sendo ativado. Escolha abaixo como prefere receber e nossa equipe envia a cotação do frete no orçamento.";
+    });
 });
 
 /* Envio para o sistema Raizêra (planilha Cadastros) */
 f.addEventListener("submit", function (ev) {
   ev.preventDefault();
-  var b = f.querySelector("button"), r = document.getElementById("r");
+  var b = f.querySelector('button[type="submit"]'), r = document.getElementById("r");
   if (!f.checkValidity()) { f.reportValidity(); return; }
+  var e = erros();
+  if (e.length) { r.className = "er"; r.textContent = e.join(" "); document.getElementById("p_atacado").scrollIntoView({behavior: "smooth"}); return; }
   var g = function (n) { return (f.elements[n] && f.elements[n].value || "").trim(); };
-  var itens = [];
-  tb.querySelectorAll("input").forEach(function (inp) {
-    var q = Number(inp.value);
-    if (q > 0) { var p = PRODUTOS[inp.dataset.i]; itens.push(p[0] + " " + q + " " + p[2]); }
-  });
+  var lista = itens().map(function (x) { return x.p[0] + " " + (x.amostra ? x.q + " kg" : un(x.p, x.q)); });
   var end = function (k) { return g(k + "_rua") + ", " + g(k + "_num") + (g(k + "_comp") ? " " + g(k + "_comp") : "") + " – " + g(k + "_bairro") + ", " + g(k + "_cidade") + "/" + g(k + "_uf").toUpperCase() + " – CEP " + g(k + "_cep"); };
   var entrega = outro.checked ? end("e") + (g("e_contato") ? " · recebe: " + g("e_contato") : "") + (g("e_cnpj") ? " · CNPJ " + g("e_cnpj") : "") : "o mesmo do CNPJ";
   var linhas = [
-    "PEDIDO: " + (itens.length ? itens.join("; ") : "só cadastro") + " · peso ~" + pesoTotal() + " kg",
+    (modo === "amostra" ? "AMOSTRAS: " : "PEDIDO: ") + (lista.length ? lista.join("; ") : "só cadastro") + " · peso ~" + pesoTotal() + " kg",
     "CNPJ " + g("cnpj") + (g("ie") ? " · IE " + g("ie") : "") + " · " + g("nome") + (g("cargo") ? " (" + g("cargo") + ")" : ""),
     "FATURAMENTO: " + end("f"),
     "ENTREGA: " + entrega,
-    "FRETE: " + g("modal") + (g("transp") ? " (" + g("transp") + ")" : "") + (g("prazo") ? " · até " + g("prazo").split("-").reverse().join("/") : "") + " · agendar: " + g("agenda") + (g("horario") ? " · " + g("horario") : ""),
+    "FRETE: " + (freteEscolhido ? "cotado " + freteEscolhido + " · " : "") + g("modal") + (g("transp") ? " (" + g("transp") + ")" : "") + (g("prazo") ? " · até " + g("prazo").split("-").reverse().join("/") : "") + " · agendar: " + g("agenda") + (g("horario") ? " · " + g("horario") : ""),
     "PAGTO: " + g("pagamento") + (g("mensagem") ? " · OBS: " + g("mensagem") : "")
   ];
   var d = {
-    acao: "lp_lead", pagina: "Ficha de cadastro e pedido", idioma: "pt", site_url: g("site_url"),
+    acao: "lp_lead", pagina: modo === "amostra" ? "Ficha – amostras" : "Ficha de cadastro e pedido", idioma: "pt", site_url: g("site_url"),
     nome: g("nome"), empresa: g("empresa"), email: g("email"), telefone: g("telefone"),
     cidade: g("f_cidade") + "/" + g("f_uf").toUpperCase(), pais: "Brasil", tipo: g("tipo"),
-    produtos: itens.map(function (x) { return x.replace(/ [\d.]+ .*$/, ""); }).join(", "),
-    volume: pesoTotal() ? "~" + pesoTotal() + " kg" : "",
+    produtos: itens().map(function (x) { return x.p[0]; }).join(", "),
+    volume: pesoTotal() ? "~" + pesoTotal() + " kg" + (modo === "amostra" ? " (amostras)" : "") : "",
     mensagem: linhas.join("\n").slice(0, 1000)
   };
   b.disabled = true; r.className = ""; r.textContent = "Enviando…";
-  fetch("https://script.google.com/macros/s/AKfycby2ZLDoV52M-u5zBCLrvotDGqIb3IMLMIcHMXBlG5N189S9as06iJyCjLnfOtmXk1ux/exec", { method: "POST", body: JSON.stringify(d) })
+  fetch(URL_SISTEMA, {method: "POST", body: JSON.stringify(d)})
     .then(function (x) { return x.json(); })
     .then(function (j) {
       if (!j.ok) throw new Error(j.erro || "erro");
-      f.reset(); ent.hidden = true; sugere(); r.className = "ok";
+      f.reset(); ent.hidden = true; atualiza(); r.className = "ok";
       r.textContent = "Recebido! Sua ficha chegou à equipe Raizêra. Em breve enviamos o orçamento com o frete para o seu CEP.";
     })
     .catch(function () {
