@@ -1,0 +1,54 @@
+{
+ "atualizado_em": "2026-12-18T12:21:09+00:00",
+ "cambio": {
+  "usd_gbp": 0.782496,
+  "usd_eur": 0.93337,
+  "usd_brl": 5.727361,
+  "fonte": "open.er-api.com",
+  "data": "2026-12-18"
+ },
+ "itens": [],
+ "resumo": "",
+ "historico": [
+  {
+   "data": "2026-12-18",
+   "fob": {}
+  },
+  {
+   "data": "2026-12-17",
+   "fob": {
+    "arabica": 5.69,
+    "robusta": null,
+    "cacau": 3.88,
+    "castanha": 10.87,
+    "acai": null,
+    "guarana": null,
+    "oleos": null
+   }
+  },
+  {
+   "data": "2026-12-16",
+   "fob": {
+    "arabica": 6.06,
+    "robusta": 4.37,
+    "cacau": null,
+    "castanha": 14.3,
+    "acai": null,
+    "guarana": null,
+    "oleos": null
+   }
+  },
+  {
+   "data": "2026-12-02",
+   "fob": {
+    "arabica": 5.76,
+    "robusta": null,
+    "cacau": null,
+    "castanha": 14.3,
+    "acai": null,
+    "guarana": null,
+    "oleos": null
+   }
+  }
+ ]
+}
