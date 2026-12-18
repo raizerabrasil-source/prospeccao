@@ -2,9 +2,8 @@ name: Teste - Testar todos os agentes
 
 # Testa todos os robôs SEM enviar nada para clientes e sem gastar envios do dia.
 # Roda quando você pede (painel → Controle → Testar todos os agentes) e todo dia 1º às 7h11.
+# MODO ECONÔMICO (18/12/2026): teste mensal automático desligado. Rode pelo painel quando quiser.
 on:
-  schedule:
-    - cron: "11 10 1 * *"
   workflow_dispatch:
 
 permissions:

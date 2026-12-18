@@ -1,9 +1,9 @@
 name: Financeiro - AMA analista sênior (DRE, DFC e alertas)
 
-# Roda sozinha todo dia às 7h40 (Brasília) e quando você pede pelo painel (aba Contabilidade).
+# MODO ECONÔMICO (18/12/2026): roda sozinha toda segunda às 7h40 (Brasília) e quando você pede pelo painel (aba Contabilidade).
 on:
   schedule:
-    - cron: "40 10 * * *"
+    - cron: "40 10 * * 1"
   workflow_dispatch:
     inputs:
       simular:

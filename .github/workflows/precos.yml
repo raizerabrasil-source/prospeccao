@@ -1,9 +1,9 @@
 name: Preços de mercado do dia (todos os produtos, US$ e £)
 
-# Todo dia útil às 8h47 (Brasília) e quando o painel pede (aba Operações → Cotações → "Atualizar agora").
+# MODO ECONÔMICO (18/12/2026): toda segunda às 8h47 (Brasília), com no máximo 10 buscas e quando o painel pede (aba Operações → Cotações → "Atualizar agora").
 on:
   schedule:
-    - cron: "47 11 * * 1-5"
+    - cron: "47 11 * * 1"
   workflow_dispatch:
     inputs:
       simular:
@@ -38,4 +38,5 @@ jobs:
           SIMULAR: ${{ inputs.simular && '1' || '0' }}
           GITHUB_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUSCAS_MAX: "10"
         run: python -m agente.precos

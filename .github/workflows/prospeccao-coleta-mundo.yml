@@ -1,8 +1,7 @@
 name: Prospecção - Coletar o próximo par de países (Google, diário)
 
+# MODO ECONÔMICO (18/12/2026): agendamento diário desligado. Rode pelo painel quando quiser.
 on:
-  schedule:
-    - cron: "30 9 * * *"
   workflow_dispatch:
     inputs:
       simular:
