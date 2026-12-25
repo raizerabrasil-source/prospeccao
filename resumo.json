@@ -1,0 +1,2027 @@
+{
+ "atualizado_em": "2026-12-25T19:01:31+00:00",
+ "total_contatos": 5197,
+ "metricas": {
+  "geral": {
+   "contatos": 5197,
+   "contatados": 232,
+   "emails_enviados": 525,
+   "responderam": 1,
+   "interessados": 1,
+   "reunioes": 0,
+   "sem_interesse": 0,
+   "descadastros": 0,
+   "devolvidos": 16,
+   "taxa_resposta_%": 0.4,
+   "taxa_interesse_%": 0.4,
+   "taxa_reuniao_%": 0.0
+  },
+  "por_pais": {
+   "BR": {
+    "contatos": 5009,
+    "contatados": 46,
+    "emails_enviados": 100,
+    "responderam": 0,
+    "interessados": 0,
+    "reunioes": 0,
+    "sem_interesse": 0,
+    "descadastros": 0,
+    "devolvidos": 8,
+    "taxa_resposta_%": 0.0,
+    "taxa_interesse_%": 0.0,
+    "taxa_reuniao_%": 0.0
+   },
+   "FR": {
+    "contatos": 50,
+    "contatados": 50,
+    "emails_enviados": 89,
+    "responderam": 1,
+    "interessados": 1,
+    "reunioes": 0,
+    "sem_interesse": 0,
+    "descadastros": 0,
+    "devolvidos": 1,
+    "taxa_resposta_%": 2.0,
+    "taxa_interesse_%": 2.0,
+    "taxa_reuniao_%": 0.0
+   },
+   "GB": {
+    "contatos": 50,
+    "contatados": 50,
+    "emails_enviados": 147,
+    "responderam": 0,
+    "interessados": 0,
+    "reunioes": 0,
+    "sem_interesse": 0,
+    "descadastros": 0,
+    "devolvidos": 2,
+    "taxa_resposta_%": 0.0,
+    "taxa_interesse_%": 0.0,
+    "taxa_reuniao_%": 0.0
+   },
+   "IT": {
+    "contatos": 38,
+    "contatados": 36,
+    "emails_enviados": 62,
+    "responderam": 0,
+    "interessados": 0,
+    "reunioes": 0,
+    "sem_interesse": 0,
+    "descadastros": 0,
+    "devolvidos": 0,
+    "taxa_resposta_%": 0.0,
+    "taxa_interesse_%": 0.0,
+    "taxa_reuniao_%": 0.0
+   },
+   "US": {
+    "contatos": 50,
+    "contatados": 50,
+    "emails_enviados": 127,
+    "responderam": 0,
+    "interessados": 0,
+    "reunioes": 0,
+    "sem_interesse": 0,
+    "descadastros": 0,
+    "devolvidos": 5,
+    "taxa_resposta_%": 0.0,
+    "taxa_interesse_%": 0.0,
+    "taxa_reuniao_%": 0.0
+   }
+  },
+  "por_segmento": {
+   "brasil_cafe_cacau_naturais": {
+    "contatos": 5009,
+    "contatados": 46,
+    "emails_enviados": 100,
+    "responderam": 0,
+    "interessados": 0,
+    "reunioes": 0,
+    "sem_interesse": 0,
+    "descadastros": 0,
+    "devolvidos": 8,
+    "taxa_resposta_%": 0.0,
+    "taxa_interesse_%": 0.0,
+    "taxa_reuniao_%": 0.0
+   },
+   "distribuidores_alimentos_intl": {
+    "contatos": 99,
+    "contatados": 97,
+    "emails_enviados": 208,
+    "responderam": 0,
+    "interessados": 0,
+    "reunioes": 0,
+    "sem_interesse": 0,
+    "descadastros": 0,
+    "devolvidos": 4,
+    "taxa_resposta_%": 0.0,
+    "taxa_interesse_%": 0.0,
+    "taxa_reuniao_%": 0.0
+   },
+   "distribuidores_cafe_intl": {
+    "contatos": 89,
+    "contatados": 89,
+    "emails_enviados": 217,
+    "responderam": 1,
+    "interessados": 1,
+    "reunioes": 0,
+    "sem_interesse": 0,
+    "descadastros": 0,
+    "devolvidos": 4,
+    "taxa_resposta_%": 1.1,
+    "taxa_interesse_%": 1.1,
+    "taxa_reuniao_%": 0.0
+   }
+  },
+  "observacao": "aberturas não são medidas; contam respostas, interesse, reuniões, devolvidos e descadastros"
+ },
+ "com_email": 5197,
+ "por_status": {
+  "sem_resposta": 74,
+  "invalido": 16,
+  "lembrete2": 33,
+  "lembrete1": 72,
+  "enviado": 36,
+  "novo": 4965,
+  "interessado": 1
+ },
+ "por_segmento": {
+  "distribuidores_cafe_intl": {
+   "total": 89,
+   "sem_resposta": 37,
+   "contatados": 89,
+   "invalido": 4,
+   "lembrete2": 16,
+   "lembrete1": 18,
+   "interessado": 1,
+   "responderam": 1,
+   "enviado": 13
+  },
+  "distribuidores_alimentos_intl": {
+   "total": 99,
+   "sem_resposta": 32,
+   "contatados": 97,
+   "lembrete2": 6,
+   "invalido": 4,
+   "lembrete1": 34,
+   "enviado": 21,
+   "novo": 2
+  },
+  "brasil_cafe_cacau_naturais": {
+   "total": 5009,
+   "sem_resposta": 5,
+   "contatados": 46,
+   "lembrete2": 11,
+   "invalido": 8,
+   "lembrete1": 20,
+   "enviado": 2,
+   "novo": 4963
+  }
+ },
+ "por_fonte": {
+  "site": 197,
+  "cnpj": 5000
+ },
+ "por_pais": {
+  "US": 50,
+  "GB": 50,
+  "BR": 5009,
+  "FR": 50,
+  "IT": 38
+ },
+ "por_pais_contatados": {
+  "US": 50,
+  "GB": 50,
+  "BR": 46,
+  "FR": 50,
+  "IT": 36
+ },
+ "por_pais_responderam": {
+  "FR": 1
+ },
+ "por_pais_interessados": {
+  "FR": 1
+ },
+ "por_pais_reunioes": {},
+ "por_idioma": {
+  "en": 100,
+  "pt": 5009,
+  "fr": 50,
+  "it": 38
+ },
+ "paises_ativos": 5,
+ "iniciais_br": 46,
+ "iniciais_enviados": 232,
+ "blocos_enviados": 7,
+ "envios_por_dia": {
+  "2026-11-30": 20,
+  "2026-12-01": 20,
+  "2026-12-02": 20,
+  "2026-12-03": 20,
+  "2026-12-04": 20,
+  "2026-12-07": 25,
+  "2026-12-08": 25,
+  "2026-12-09": 25,
+  "2026-12-10": 25,
+  "2026-12-11": 25,
+  "2026-12-14": 30,
+  "2026-12-15": 28,
+  "2026-12-16": 30,
+  "2026-12-17": 30,
+  "2026-12-18": 30,
+  "2026-12-21": 30,
+  "2026-12-22": 30,
+  "2026-12-23": 30,
+  "2026-12-24": 30,
+  "2026-12-25": 30
+ },
+ "eventos": [
+  {
+   "data": "2026-12-17T14:01:42+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-17T14:01:47+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-17T14:01:50+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-17T14:53:45+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-17T14:53:47+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-17T14:53:49+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-17T14:53:51+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-17T14:53:53+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-17T15:46:10+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-17T15:46:12+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-17T15:46:15+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-17T15:46:17+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-17T15:46:19+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T08:08:41+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T08:08:44+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T08:08:46+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T08:08:49+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T08:08:52+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T08:58:16+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T08:58:19+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T08:58:21+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T08:58:25+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T08:58:28+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T09:52:29+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T09:52:31+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T09:52:34+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T09:52:36+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T09:52:38+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T10:49:08+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T10:49:14+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T10:49:19+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T10:49:24+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T10:49:28+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T11:46:01+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-18T11:46:03+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-18T11:46:05+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-18T11:46:07+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-18T11:46:10+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-18T12:57:08+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-18T12:57:12+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-18T12:57:17+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-18T12:57:21+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-18T12:57:24+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-18T13:13:20+00:00",
+   "tipo": "resposta_interessado",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": ""
+  },
+  {
+   "data": "2026-12-18T16:53:46+00:00",
+   "tipo": "resposta_interessado",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": ""
+  },
+  {
+   "data": "2026-12-20T08:38:59+00:00",
+   "tipo": "coleta_cnpj",
+   "segmento": "",
+   "detalhe": "2500 contatos novos (base 2026-12)"
+  },
+  {
+   "data": "2026-12-21T09:04:58+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-21T09:05:00+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-21T09:05:03+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "GB"
+  },
+  {
+   "data": "2026-12-21T09:05:07+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T09:05:12+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T09:43:32+00:00",
+   "tipo": "coleta_google",
+   "segmento": "",
+   "detalhe": "1 contatos novos"
+  },
+  {
+   "data": "2026-12-21T10:03:22+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T10:03:24+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T10:03:29+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T10:03:31+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T10:03:34+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T10:57:27+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-21T10:57:32+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-21T10:57:35+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-21T10:57:39+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-21T10:57:44+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-21T11:51:20+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-21T11:51:24+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-21T11:51:28+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T11:51:33+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T11:51:36+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-21T12:32:56+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-21T12:32:59+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-21T12:33:03+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-21T12:33:07+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-21T12:33:10+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-21T13:23:53+00:00",
+   "tipo": "devolvido",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": ""
+  },
+  {
+   "data": "2026-12-21T14:08:02+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-21T14:08:07+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-21T14:08:12+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-21T14:08:14+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-21T14:08:19+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-22T08:17:19+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T08:17:22+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T08:17:24+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T08:17:27+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T08:17:29+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T09:53:58+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-22T09:54:02+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T09:54:06+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T09:54:10+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T09:54:15+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T10:52:10+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T10:52:13+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T10:52:17+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T10:52:21+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T10:52:24+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-22T10:59:41+00:00",
+   "tipo": "ausente",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": ""
+  },
+  {
+   "data": "2026-12-22T11:49:00+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-22T11:49:03+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-22T11:49:07+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-22T11:49:09+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-22T11:49:14+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-22T12:59:42+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-22T12:59:45+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-22T12:59:49+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-22T12:59:52+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-22T12:59:55+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-22T14:06:09+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-22T14:06:11+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-22T14:06:13+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-22T14:06:15+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-22T14:06:18+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-23T08:18:37+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T08:18:39+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T08:18:42+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T08:18:44+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T08:18:47+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T09:54:22+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T09:54:27+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T09:54:31+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T09:54:36+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T09:54:41+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T10:52:12+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T10:52:16+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T10:52:20+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T10:52:33+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T10:52:38+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T11:47:38+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T11:47:40+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T11:47:42+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T11:47:46+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-23T11:47:48+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-23T13:00:25+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-23T13:00:30+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-23T13:00:35+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-23T13:00:40+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-23T13:00:44+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-23T14:03:37+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-23T14:03:40+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-23T14:03:42+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-23T14:03:44+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-23T14:03:46+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-24T08:18:08+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T08:18:10+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T08:18:12+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T08:18:14+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T08:18:16+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T09:55:07+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T09:55:10+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T09:55:13+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T09:55:16+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T09:55:19+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T10:56:28+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T10:56:32+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T10:56:37+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T10:56:42+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T10:56:46+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T11:50:12+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T11:50:15+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T11:50:20+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T11:50:24+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-24T11:50:26+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-24T12:59:33+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-24T12:59:39+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-24T12:59:44+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-24T12:59:49+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-24T12:59:53+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-24T14:03:41+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-24T14:03:43+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-24T14:03:45+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-24T14:03:47+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-24T14:03:50+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "US"
+  },
+  {
+   "data": "2026-12-25T08:19:08+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T08:19:10+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-25T08:19:13+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T08:19:16+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-25T08:19:18+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T09:51:25+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T09:51:27+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T09:51:29+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T09:51:31+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-25T09:51:33+00:00",
+   "tipo": "envio_inicial",
+   "segmento": "distribuidores_alimentos_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T10:49:02+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T10:49:05+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T10:49:07+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T10:49:10+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T10:49:12+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "FR"
+  },
+  {
+   "data": "2026-12-25T11:44:20+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-25T11:44:22+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-25T11:44:24+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-25T11:44:27+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-25T11:44:29+00:00",
+   "tipo": "envio_lembrete2",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": "IT"
+  },
+  {
+   "data": "2026-12-25T12:55:31+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T12:55:33+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T12:55:35+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T12:55:37+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T12:55:39+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T13:56:32+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T13:56:37+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T13:56:40+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T13:56:45+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T13:56:49+00:00",
+   "tipo": "envio_lembrete1",
+   "segmento": "brasil_cafe_cacau_naturais",
+   "detalhe": "BR"
+  },
+  {
+   "data": "2026-12-25T19:01:31+00:00",
+   "tipo": "devolvido",
+   "segmento": "distribuidores_cafe_intl",
+   "detalhe": ""
+  }
+ ],
+ "buscas_google": {
+  "2026-11": 20,
+  "2026-12": 49
+ },
+ "custos": [
+  {
+   "data": "2026-11-30T10:29:24+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-11-30T12:10:11+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-11-30T12:52:34+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-11-30T13:35:12+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-01T09:47:28+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-01T12:20:22+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-01T15:20:02+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-01T18:03:39+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-02T11:20:27+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-02T14:16:57+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-02T17:07:30+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-02T19:08:47+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-03T11:27:23+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-03T14:18:55+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-03T17:07:59+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-03T19:09:39+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-04T09:18:01+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-04T11:05:46+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-04T12:11:28+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-04T15:18:42+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-07T10:26:39+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-07T12:07:21+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-07T13:30:15+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-07T15:14:03+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-07T17:10:30+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-08T09:15:54+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-08T11:05:57+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-08T12:11:19+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-08T14:27:16+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-08T16:13:29+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-09T09:58:57+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-09T11:46:19+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-09T13:43:55+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-09T15:47:36+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-09T17:38:10+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-10T09:19:03+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-10T11:52:02+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.006
+  },
+  {
+   "data": "2026-12-10T13:54:21+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-10T15:51:13+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-10T17:42:36+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-10T19:31:40+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.004
+  },
+  {
+   "data": "2026-12-11T11:40:56+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-11T13:46:00+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-11T15:43:28+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-11T17:38:54+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-11T19:29:46+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-14T10:58:16+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-14T12:49:22+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-14T15:00:27+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-14T16:45:49+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-14T18:27:04+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-14T20:29:28+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-15T09:07:43+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.006
+  },
+  {
+   "data": "2026-12-15T12:38:35+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-15T14:57:30+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-15T16:44:05+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-15T18:26:16+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-15T20:26:24+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-16T12:58:21+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-16T14:00:21+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-16T14:55:50+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-16T15:46:33+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-16T16:46:58+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-16T17:41:56+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-17T10:49:16+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-17T11:45:08+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-17T12:56:43+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-17T14:01:50+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-17T14:53:53+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-17T15:46:19+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-18T08:08:52+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-18T08:58:28+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-18T09:52:38+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-18T10:49:28+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-18T11:46:10+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-18T12:57:24+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-18T13:13:20+00:00",
+   "servico": "Claude (respostas)",
+   "usd": 0.003
+  },
+  {
+   "data": "2026-12-18T16:53:46+00:00",
+   "servico": "Claude (respostas)",
+   "usd": 0.003
+  },
+  {
+   "data": "2026-12-21T09:05:12+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-21T10:03:34+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-21T10:57:44+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-21T11:51:36+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-21T12:33:10+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-21T14:08:19+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-22T08:17:29+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-22T09:54:15+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-22T10:52:24+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-22T11:49:14+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-22T12:59:55+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-22T14:06:18+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-23T08:18:47+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-23T09:54:41+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-23T10:52:38+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-23T11:47:48+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-23T13:00:44+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-23T14:03:46+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-24T08:18:16+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-24T09:55:19+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-24T10:56:46+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-24T11:50:26+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-24T12:59:53+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-24T14:03:50+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-25T08:19:18+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-25T09:51:33+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-25T10:49:12+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-25T11:44:29+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-25T12:55:39+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  },
+  {
+   "data": "2026-12-25T13:56:49+00:00",
+   "servico": "Claude (e-mails)",
+   "usd": 0.01
+  }
+ ],
+ "bloqueados": 0,
+ "cnpj_competencia": "2026-12",
+ "fila": {
+  "par": [
+   "FR",
+   "IT"
+  ],
+  "fase": "enviando",
+  "desde": "2026-12-17T10:10:37+00:00",
+  "meta": 50,
+  "por_pais": {
+   "FR": {
+    "coletados": 50,
+    "meta": 50,
+    "enviados": 50,
+    "pendentes": 0
+   },
+   "IT": {
+    "coletados": 38,
+    "meta": 50,
+    "enviados": 36,
+    "pendentes": 2
+   }
+  },
+  "concluidos": [
+   "US",
+   "GB"
+  ],
+  "proximos": [
+   "NL",
+   "BE",
+   "SE",
+   "FI"
+  ],
+  "pendentes_envio": 2
+ },
+ "ritmo": {
+  "limite_dia": 30,
+  "limite_min": 20,
+  "lote_rodada": 5,
+  "enviados_hoje": 30
+ }
+}
